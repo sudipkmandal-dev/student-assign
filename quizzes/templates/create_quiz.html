@@ -1,0 +1,131 @@
+{% extends "quiz_base.html" %}
+{% block title %}Create Online Quiz{% endblock %}
+{% block content %}
+<div class="wrap">
+    <div class="hero">
+        <h1>➕ Create Online MCQ Quiz</h1>
+        <p class="muted">Add multiple-choice questions. Each correct answer automatically earns its question's marks.</p>
+    </div>
+
+    <div class="card">
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        <form method="post" id="quizForm">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div class="field">
+                    <label for="subject">Subject</label>
+                    <input id="subject" name="subject" required placeholder="e.g. Python">
+                </div>
+                <div class="field">
+                    <label for="title">Quiz Title</label>
+                    <input id="title" name="title" required placeholder="e.g. Python Basics Quiz">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Short instructions for students"></textarea>
+            </div>
+
+            <input type="hidden" name="question_count" id="question_count" value="1">
+            <div id="questions"></div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-secondary" id="addQuestion">＋ Add Question</button>
+                <button class="btn btn-success" type="submit">Publish Quiz</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+(function () {
+    const questionsContainer = document.getElementById("questions");
+    const questionCountInput = document.getElementById("question_count");
+    const quizForm = document.getElementById("quizForm");
+    const addQuestionButton = document.getElementById("addQuestion");
+
+    function addQuestion() {
+        const box = document.createElement("section");
+        box.className = "question-builder";
+
+        box.innerHTML = `
+            <button type="button" class="btn remove-q">Remove</button>
+            <h3>Question <span class="q-number"></span></h3>
+
+            <div class="field">
+                <label>Question</label>
+                <textarea data-field="question" required placeholder="Enter your question"></textarea>
+            </div>
+
+            <div class="options">
+                <div class="field"><label>Option A</label><input data-field="option_a" required placeholder="Enter option A"></div>
+                <div class="field"><label>Option B</label><input data-field="option_b" required placeholder="Enter option B"></div>
+                <div class="field"><label>Option C</label><input data-field="option_c" required placeholder="Enter option C"></div>
+                <div class="field"><label>Option D</label><input data-field="option_d" required placeholder="Enter option D"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label>Correct Answer</label>
+                    <select data-field="correct" required>
+                        <option value="">Select correct option</option>
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Marks</label>
+                    <input type="number" data-field="marks" value="1" min="1" max="1000" required>
+                </div>
+            </div>
+        `;
+
+        questionsContainer.appendChild(box);
+        renumberQuestions();
+    }
+
+    function renumberQuestions() {
+        const boxes = questionsContainer.querySelectorAll(".question-builder");
+
+        boxes.forEach((box, index) => {
+            box.dataset.index = index;
+            box.querySelector(".q-number").textContent = index + 1;
+
+            box.querySelectorAll("[data-field]").forEach((field) => {
+                field.name = field.dataset.field + "_" + index;
+            });
+        });
+
+        questionCountInput.value = boxes.length;
+    }
+
+    addQuestionButton.addEventListener("click", addQuestion);
+
+    questionsContainer.addEventListener("click", function (event) {
+        if (event.target.classList.contains("remove-q")) {
+            event.target.closest(".question-builder").remove();
+            renumberQuestions();
+        }
+    });
+
+    quizForm.addEventListener("submit", function (event) {
+        const boxes = questionsContainer.querySelectorAll(".question-builder");
+
+        if (boxes.length === 0) {
+            event.preventDefault();
+            alert("Add at least one question before publishing the quiz.");
+            return;
+        }
+
+        renumberQuestions();
+    });
+
+    addQuestion();
+})();
+</script>
+{% endblock %}

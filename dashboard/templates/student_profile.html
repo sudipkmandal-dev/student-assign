@@ -1,0 +1,2015 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | StudentAssign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+    /* ================= GLOBAL ================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        min-height: 100%;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f4f6fb;
+        color: #1e293b;
+        overflow-x: hidden;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+
+    /* ================= HEADER ================= */
+
+    .navbar {
+        width: 100%;
+        height: 92px;
+        min-height: 92px;
+        padding: 15px 5%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        background: #ffffff;
+        border: 1px solid #e9edf5;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .brand-logo {
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #5145ed, #8038ed);
+        border-radius: 19px;
+
+        box-shadow: 0 8px 20px rgba(91,65,235,.22);
+    }
+
+    .brand-logo svg {
+        width: 33px;
+        height: 33px;
+        color: white;
+    }
+
+    .brand-text h2 {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -.7px;
+        color: #42158f;
+    }
+
+    .brand-text h2 span {
+        color: #5545f5;
+    }
+
+    .brand-text p {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8992a8;
+        margin-top: 4px;
+    }
+
+
+    /* ================= LOGOUT BUTTON ================= */
+
+    .logout-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+
+        padding: 15px 27px;
+
+        background: linear-gradient(135deg, #5145ed, #6848ed);
+        color: white;
+
+        font-size: 16px;
+        font-weight: 700;
+
+        border: none;
+        border-radius: 13px;
+
+        box-shadow: 0 7px 18px rgba(81,69,237,.22);
+
+        transition: .3s ease;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .logout-btn svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .logout-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 23px rgba(81,69,237,.32);
+    }
+
+
+    /* ================= MAIN LAYOUT ================= */
+
+    .dashboard-layout {
+        display: flex;
+        align-items: stretch;
+
+        width: 100%;
+        min-height: calc(100vh - 92px);
+
+        margin-top: 92px;
+    }
+
+
+    /* ================= SIDEBAR ================= */
+
+    .sidebar {
+        width: 285px;
+        min-width: 285px;
+        max-width: 285px;
+
+        height: calc(100vh - 92px);
+
+        padding: 28px 17px 20px;
+
+        background: #ffffff;
+        border-right: 1px solid #e7eaf1;
+
+        display: flex;
+        flex-direction: column;
+
+        position: fixed;
+        top: 92px;
+        left: 0;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        z-index: 500;
+
+        scrollbar-width: thin;
+        scrollbar-color: #c9cde0 transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #c9cde0;
+        border-radius: 10px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+        background: #8e83ed;
+    }
+
+
+    /* ================= SIDEBAR HEADING ================= */
+
+    .sidebar-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+
+        padding: 0 12px;
+        margin: 4px 0 20px;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar-heading-line {
+        width: 5px;
+        height: 21px;
+
+        background: #6554ed;
+        border-radius: 5px;
+    }
+
+    .sidebar-heading h3 {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #64748b;
+    }
+
+
+    /* ================= SIDEBAR MENU ================= */
+
+    .sidebar-menu {
+        list-style: none;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 9px;
+        width: 100%;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar-menu .menu-item {
+        width: 100%;
+        min-height: 58px;
+
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        padding: 10px 12px;
+
+        color: #26354b;
+
+        font-size: 15px;
+        font-weight: 650;
+
+        border: 1px solid transparent;
+        border-radius: 13px;
+
+        transition: all .25s ease;
+    }
+
+    .menu-icon {
+        width: 39px;
+        height: 39px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #f0f2f8;
+        border-radius: 11px;
+
+        color: #64748b;
+
+        transition: .25s ease;
+    }
+
+    .menu-icon svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+    }
+
+    .menu-label {
+        display: inline-block;
+        min-width: 0;
+        line-height: 1.5;
+        color: inherit;
+    }
+
+    .sidebar-menu .menu-item:hover {
+        background: #f0edff;
+        border-color: #ded8ff;
+
+        color: #5545ed;
+
+        box-shadow: 0 5px 15px rgba(81,69,237,.10);
+
+        transform: translateX(3px);
+    }
+
+    .sidebar-menu .menu-item:hover .menu-icon {
+        background: #e3deff;
+        color: #5545ed;
+    }
+
+
+    /* ACTIVE MENU */
+
+    .sidebar-menu .menu-item.active {
+        background: #efedff;
+        border-color: #ded8ff;
+
+        color: #5545ed;
+
+        box-shadow: 0 5px 14px rgba(81,69,237,.09);
+    }
+
+    .sidebar-menu .menu-item.active .menu-icon {
+        background: #6251ed;
+        color: #ffffff;
+    }
+
+
+    /* ================= DIVIDER ================= */
+
+    .sidebar-divider {
+        width: 100%;
+        height: 1px;
+
+        background: #e3e8f1;
+        margin: 23px 0;
+
+        flex-shrink: 0;
+    }
+
+
+    /* ================= SIDEBAR FOOTER ================= */
+
+    .sidebar-footer {
+        margin-top: auto;
+        padding: 15px 12px;
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        background: #f7f6ff;
+        border: 1px solid #e7e3ff;
+        border-radius: 13px;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer-icon {
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #6251ed, #9060ee);
+        border-radius: 11px;
+
+        color: white;
+        font-size: 22px;
+    }
+
+    .sidebar-footer strong {
+        display: block;
+        font-size: 13px;
+        color: #263248;
+    }
+
+    .sidebar-footer span {
+        display: block;
+        font-size: 11px;
+        color: #8993a9;
+        margin-top: 4px;
+    }
+
+
+    /* ================= MAIN CONTENT ================= */
+
+    .main-content {
+        flex: 1;
+        min-width: 0;
+
+        margin-left: 285px;
+
+        min-height: calc(100vh - 92px);
+
+        padding: 38px 35px;
+
+        background:
+            radial-gradient(
+                circle at 95% 5%,
+                rgba(112,91,255,.08),
+                transparent 30%
+            ),
+            #f5f7fc;
+    }
+
+
+    /* ================= PROFILE CARD ================= */
+
+    .profile-card {
+        width: 100%;
+        max-width: 950px;
+
+        margin: 0 auto;
+
+        background: #ffffff;
+
+        border: 1px solid #e9edf5;
+        border-radius: 20px;
+
+        overflow: hidden;
+
+        box-shadow: 0 12px 35px rgba(31,41,75,.07);
+    }
+
+
+    /* ================= PROFILE HEADER ================= */
+
+    .profile-card-header {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+
+        padding: 26px 35px;
+
+        background: linear-gradient(110deg, #fafaff, #f1f0ff);
+        border-bottom: 1px solid #eeedfa;
+    }
+
+    .profile-avatar {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #5745ed, #8942ef);
+        border-radius: 18px;
+
+        box-shadow: 0 8px 20px rgba(91,69,237,.20);
+    }
+
+    .profile-avatar svg {
+        width: 33px;
+        height: 33px;
+        color: #ffffff;
+    }
+
+    .profile-header-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .profile-header-info h2 {
+        font-size: 21px;
+        font-weight: 800;
+        color: #1e293b;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-header-info p {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #8993a9;
+    }
+
+    .verified-badge {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        padding: 8px 13px;
+
+        background: #e8fff3;
+        color: #079451;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        border-radius: 30px;
+        flex-shrink: 0;
+    }
+
+    .verified-badge span {
+        width: 17px;
+        height: 17px;
+
+        background: #13b978;
+        color: #ffffff;
+
+        border-radius: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* ================= PROFILE DETAILS ================= */
+
+    .profile-details {
+        padding: 30px 35px;
+    }
+
+    .details-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: 22px;
+    }
+
+    .details-heading h3 {
+        font-size: 19px;
+        font-weight: 800;
+        color: #253148;
+    }
+
+    .details-heading p {
+        margin-top: 7px;
+        font-size: 12px;
+        color: #929bb0;
+    }
+
+    .details-heading-icon {
+        width: 39px;
+        height: 39px;
+
+        background: #f0edff;
+        color: #6854ec;
+
+        border-radius: 11px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .details-heading-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+
+    /* ================= DETAILS GRID ================= */
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .detail-item {
+        min-width: 0;
+        min-height: 85px;
+
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        padding: 16px 17px;
+
+        background: #fafbff;
+        border: 1px solid #edf0f7;
+        border-radius: 13px;
+
+        transition: all .25s ease;
+    }
+
+    .detail-item:hover {
+        background: #f5f3ff;
+        border-color: #ded9ff;
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 7px 16px rgba(81,69,237,.08);
+    }
+
+    .detail-item.full-width {
+        grid-column: 1 / -1;
+    }
+
+
+    /* ================= DETAIL ICONS ================= */
+
+    .detail-icon {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 12px;
+    }
+
+    .detail-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .purple-icon {
+        color: #6652ef;
+        background: #eeebff;
+    }
+
+    .blue-icon {
+        color: #3181f6;
+        background: #e7f1ff;
+    }
+
+    .green-icon {
+        color: #0ca66a;
+        background: #e3fff1;
+    }
+
+    .orange-icon {
+        color: #ed8b26;
+        background: #fff1df;
+    }
+
+    .pink-icon {
+        color: #e34f9b;
+        background: #ffebf5;
+    }
+
+
+    /* ================= DETAIL TEXT ================= */
+
+    .detail-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        min-width: 0;
+    }
+
+    .detail-info span {
+        font-size: 11px;
+        font-weight: 600;
+        color: #929bb0;
+    }
+
+    .detail-info strong {
+        font-size: 13px;
+        font-weight: 700;
+        color: #29354b;
+
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* ================= PROFILE FOOTER ================= */
+
+    .profile-footer {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+
+        margin: 0 35px 27px;
+        padding: 14px 17px;
+
+        background: #f2f0ff;
+        border: 1px solid #e9e5ff;
+        border-radius: 11px;
+    }
+
+    .footer-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #6952ee;
+        color: #ffffff;
+
+        border-radius: 50%;
+
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .profile-footer p {
+        font-size: 11px;
+        color: #665b9e;
+        line-height: 1.6;
+    }
+
+
+    /* ================= BOTTOM TEXT ================= */
+
+    .bottom-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        margin-top: 25px;
+
+        color: #929bb1;
+        font-size: 11px;
+    }
+
+    .bottom-text span:first-child {
+        color: #5b4be8;
+        font-weight: 800;
+    }
+
+
+    /* ================= LOGOUT MODAL ================= */
+
+    .logout-modal-overlay {
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(20, 27, 45, .58);
+
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        z-index: 9999;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition: opacity .25s ease, visibility .25s ease;
+    }
+
+    .logout-modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .logout-modal {
+        width: 100%;
+        max-width: 420px;
+
+        background: #ffffff;
+        border-radius: 23px;
+
+        padding: 35px 30px;
+
+        text-align: center;
+
+        box-shadow: 0 25px 80px rgba(0,0,0,.22);
+
+        transform: translateY(20px) scale(.96);
+        transition: transform .3s ease;
+    }
+
+    .logout-modal-overlay.show .logout-modal {
+        transform: translateY(0) scale(1);
+    }
+
+    .logout-modal-icon {
+        width: 70px;
+        height: 70px;
+
+        margin: 0 auto 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #f0edff;
+        border-radius: 20px;
+
+        color: #6049ed;
+    }
+
+    .logout-modal-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .logout-modal h2 {
+        font-size: 24px;
+        font-weight: 800;
+        color: #202b3e;
+
+        margin-bottom: 14px;
+    }
+
+    .logout-modal p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #8490a6;
+
+        margin-bottom: 28px;
+    }
+
+    .logout-modal-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .cancel-logout,
+    .confirm-logout {
+        width: 100%;
+        min-height: 50px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 12px;
+
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+
+        cursor: pointer;
+        transition: all .25s ease;
+    }
+
+    .cancel-logout {
+        background: #f0f2f7;
+        color: #475569;
+    }
+
+    .cancel-logout:hover {
+        background: #e4e8f0;
+        transform: translateY(-2px);
+    }
+
+    .confirm-logout {
+        background: linear-gradient(135deg, #5145ed, #8044ed);
+        color: #ffffff;
+
+        box-shadow: 0 7px 17px rgba(81,69,237,.22);
+    }
+
+    .confirm-logout:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(81,69,237,.32);
+    }
+
+
+    /* ================= TABLET ================= */
+
+    @media (max-width: 1100px) {
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            max-width: 250px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 22px;
+        }
+
+        .profile-details {
+            padding: 25px;
+        }
+
+        .profile-card-header {
+            padding: 24px 25px;
+        }
+
+        .profile-footer {
+            margin-left: 25px;
+            margin-right: 25px;
+        }
+    }
+
+
+    /* ================= SMALL TABLET ================= */
+
+    @media (max-width: 750px) {
+
+        .sidebar {
+            width: 225px;
+            min-width: 225px;
+            max-width: 225px;
+
+            padding: 23px 12px;
+        }
+
+        .main-content {
+            margin-left: 225px;
+            padding: 25px 17px;
+        }
+
+        .sidebar-menu .menu-item {
+            font-size: 13px;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-item.full-width {
+            grid-column: auto;
+        }
+    }
+
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 550px) {
+
+        .navbar {
+            height: 76px;
+            min-height: 76px;
+            padding: 10px 14px;
+        }
+
+        .brand {
+            gap: 9px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+        }
+
+        .brand-logo svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-text h2 {
+            font-size: 16px;
+        }
+
+        .brand-text p {
+            font-size: 10px;
+        }
+
+        .logout-btn {
+            padding: 11px 13px;
+            font-size: 12px;
+            gap: 5px;
+            border-radius: 10px;
+        }
+
+        .logout-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+
+        /* MOBILE LAYOUT */
+
+        .dashboard-layout {
+            flex-direction: column;
+            margin-top: 76px;
+            min-height: calc(100vh - 76px);
+        }
+
+
+        /* MOBILE SIDEBAR */
+
+        .sidebar {
+            position: relative;
+            top: auto;
+            left: auto;
+
+            width: 100%;
+            min-width: 100%;
+            max-width: 100%;
+
+            height: auto;
+            max-height: 290px;
+
+            padding: 19px 13px;
+
+            border-right: none;
+            border-bottom: 1px solid #e7eaf1;
+        }
+
+        .sidebar-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .sidebar-menu .menu-item {
+            min-width: 0;
+            min-height: 49px;
+
+            padding: 6px;
+            gap: 7px;
+
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 17px;
+            border-radius: 9px;
+        }
+
+        .sidebar-heading {
+            padding: 0 8px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar-heading h3 {
+            font-size: 12px;
+        }
+
+        .sidebar-divider {
+            margin: 16px 0;
+        }
+
+        .sidebar-footer {
+            display: none;
+        }
+
+
+        /* MOBILE CONTENT */
+
+        .main-content {
+            width: 100%;
+            margin-left: 0;
+
+            min-height: 0;
+            padding: 23px 13px;
+        }
+
+        .profile-card {
+            margin: 0 auto 15px;
+            border-radius: 16px;
+        }
+
+        .profile-card-header {
+            padding: 19px 15px;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            width: 49px;
+            height: 49px;
+            min-width: 49px;
+            border-radius: 13px;
+        }
+
+        .profile-avatar svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .profile-header-info h2 {
+            font-size: 15px;
+        }
+
+        .profile-header-info p {
+            font-size: 11px;
+        }
+
+        .verified-badge {
+            font-size: 10px;
+            padding: 7px 8px;
+            gap: 5px;
+        }
+
+        .verified-badge span {
+            width: 14px;
+            height: 14px;
+            font-size: 9px;
+        }
+
+        .profile-details {
+            padding: 21px 15px;
+        }
+
+        .details-heading h3 {
+            font-size: 17px;
+        }
+
+        .details-heading p {
+            font-size: 11px;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .detail-item.full-width {
+            grid-column: auto;
+        }
+
+        .detail-item {
+            min-height: 75px;
+            padding: 13px;
+        }
+
+        .detail-icon {
+            width: 39px;
+            height: 39px;
+            min-width: 39px;
+        }
+
+        .detail-info span {
+            font-size: 11px;
+        }
+
+        .detail-info strong {
+            font-size: 13px;
+        }
+
+        .profile-footer {
+            margin: 0 15px 20px;
+            padding: 11px;
+        }
+
+        .profile-footer p {
+            font-size: 11px;
+        }
+
+        .bottom-text {
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+
+        /* MOBILE LOGOUT MODAL */
+
+        .logout-modal {
+            max-width: 100%;
+            padding: 30px 20px;
+            border-radius: 20px;
+        }
+
+        .logout-modal h2 {
+            font-size: 21px;
+        }
+
+        .logout-modal p {
+            font-size: 13px;
+        }
+
+        .logout-modal-buttons {
+            gap: 9px;
+        }
+
+        .cancel-logout,
+        .confirm-logout {
+            min-height: 47px;
+            font-size: 12px;
+        }
+    }
+
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 350px) {
+
+        .brand-text h2 {
+            font-size: 14px;
+        }
+
+        .brand-logo {
+            width: 37px;
+            height: 37px;
+        }
+
+        .logout-btn {
+            padding: 9px;
+            font-size: 10px;
+        }
+
+        .sidebar-menu .menu-item {
+            font-size: 10px;
+            gap: 5px;
+        }
+
+        .profile-card-header {
+            flex-wrap: wrap;
+        }
+
+        .logout-modal-buttons {
+            grid-template-columns: 1fr;
+        }
+    }
+
+
+    /* ================= LARGE DESKTOP ================= */
+
+    @media (min-width: 1500px) {
+
+        .sidebar {
+            width: 300px;
+            min-width: 300px;
+            max-width: 300px;
+        }
+
+        .main-content {
+            margin-left: 300px;
+            padding: 45px 50px;
+        }
+
+        .profile-card {
+            max-width: 1050px;
+        }
+    }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+
+    <a href="{% url 'student_dashboard' %}" class="brand">
+
+        <div class="brand-logo">
+
+            <svg viewBox="0 0 24 24" fill="none">
+
+                <path d="M2 9L12 4L22 9L12 14L2 9Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"/>
+
+                <path d="M6 11V16C9.5 19 14.5 19 18 16V11"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <path d="M22 9V15"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <div class="brand-text">
+
+            <h2>Student<span>Assign</span></h2>
+            <p>Academic Portal</p>
+
+        </div>
+
+    </a>
+
+
+    <!-- LOGOUT BUTTON -->
+
+    <button type="button"
+            class="logout-btn"
+            id="logoutTrigger">
+
+        <svg viewBox="0 0 24 24" fill="none">
+
+            <path d="M10 17L15 12L10 7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <path d="M15 12H3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+        Logout
+
+    </button>
+
+</header>
+
+
+
+<!-- ================= MAIN LAYOUT ================= -->
+
+<div class="dashboard-layout">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+
+        <!-- MAIN MENU HEADING -->
+
+        <div class="sidebar-heading">
+
+            <span class="sidebar-heading-line"></span>
+            <h3>MAIN MENU</h3>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+
+            <!-- DASHBOARD -->
+
+            <a href="{% url 'student_dashboard' %}"
+               class="menu-item">
+
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <rect x="3" y="3" width="8" height="8" rx="2"
+                              stroke="currentColor" stroke-width="2"/>
+
+                        <rect x="13" y="3" width="8" height="5" rx="2"
+                              stroke="currentColor" stroke-width="2"/>
+
+                        <rect x="13" y="10" width="8" height="11" rx="2"
+                              stroke="currentColor" stroke-width="2"/>
+
+                        <rect x="3" y="13" width="8" height="8" rx="2"
+                              stroke="currentColor" stroke-width="2"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="menu-label">Dashboard</span>
+
+            </a>
+
+
+
+            <!-- ASSIGNMENTS -->
+
+            <a href="{% url 'assignment_list' %}"
+               class="menu-item">
+
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <path d="M8 4H5C3.9 4 3 4.9 3 6V20H21V6C21 4.9 20.1 4 19 4H16"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                        <rect x="8" y="2" width="8" height="5" rx="2"
+                              stroke="currentColor" stroke-width="2"/>
+
+                        <path d="M7 11H17M7 15H17"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="menu-label">Assignments</span>
+
+            </a>
+
+
+
+            <!-- SUBMITTED ASSIGNMENTS -->
+
+            <a href="{% url 'submitted_assignments' %}"
+               class="menu-item">
+
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <path d="M4 4H20V20H4V4Z"
+                              stroke="currentColor"
+                              stroke-width="2"/>
+
+                        <path d="M8 12L11 15L17 9"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="menu-label">Submitted Assignments</span>
+
+            </a>
+
+
+
+            <!-- MY RESULTS -->
+
+            <a href="{% url 'my_results' %}"
+               class="menu-item">
+
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <path d="M4 19V5M4 19H21"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                        <path d="M8 15V11M13 15V7M18 15V4"
+                              stroke="currentColor"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="menu-label">My Results</span>
+
+            </a>
+
+
+
+            <!-- ONLINE QUIZ -->
+
+            <a href="{% url 'quiz_list' %}"
+               class="menu-item">
+
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <rect x="3" y="4" width="18" height="16" rx="3"
+                              stroke="currentColor" stroke-width="2"/>
+
+                        <path d="M8 9H16M8 13H16M8 17H12"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="menu-label">Online Quiz</span>
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <!-- ACCOUNT HEADING -->
+
+        <div class="sidebar-heading">
+
+            <span class="sidebar-heading-line"></span>
+            <h3>ACCOUNT</h3>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+
+            <!-- PROFILE -->
+
+            <a href="{% url 'student_profile' %}"
+               class="menu-item active">
+
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <circle cx="12" cy="8" r="4"
+                                stroke="currentColor"
+                                stroke-width="2"/>
+
+                        <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="menu-label">Profile</span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-icon">✦</div>
+
+            <div>
+                <strong>StudentAssign</strong>
+                <span>Academic Portal</span>
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <section class="profile-card">
+
+
+            <!-- PROFILE HEADER -->
+
+            <div class="profile-card-header">
+
+                <div class="profile-avatar">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <circle cx="12" cy="8" r="4"
+                                fill="currentColor"/>
+
+                        <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"
+                              fill="currentColor"/>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="profile-header-info">
+
+                    <h2>
+                        {{ request.user.first_name }}
+                        {{ request.user.last_name }}
+                    </h2>
+
+                    <p>Student Account</p>
+
+                </div>
+
+
+                <div class="verified-badge">
+
+                    <span>✓</span>
+                    Active
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROFILE DETAILS -->
+
+            <div class="profile-details">
+
+
+                <div class="details-heading">
+
+                    <div>
+
+                        <h3>Personal Information</h3>
+
+                        <p>Your registered account information</p>
+
+                    </div>
+
+
+                    <div class="details-heading-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none">
+
+                            <circle cx="12" cy="8" r="4"
+                                    stroke="currentColor"
+                                    stroke-width="2"/>
+
+                            <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="details-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon purple-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+
+                                <circle cx="12" cy="8" r="4"
+                                        stroke="currentColor"
+                                        stroke-width="2"/>
+
+                                <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      stroke-linecap="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="detail-info">
+
+                            <span>Full Name</span>
+
+                            <strong>
+                                {{ request.user.first_name }}
+                                {{ request.user.last_name }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- USERNAME -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon blue-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+
+                                <path d="M16 8C16 5.8 14.2 4 12 4C9.8 4 8 5.8 8 8C8 10.2 9.8 12 12 12H16C18.2 12 20 10.2 20 8C20 5.8 18.2 4 16 4"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      stroke-linecap="round"/>
+
+                                <path d="M8 16C5.8 16 4 17.8 4 20"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      stroke-linecap="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="detail-info">
+
+                            <span>Username</span>
+                            <strong>{{ request.user.username }}</strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon green-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+
+                                <rect x="3" y="5" width="18" height="14" rx="2"
+                                      stroke="currentColor"
+                                      stroke-width="2"/>
+
+                                <path d="M3 7L12 13L21 7"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="detail-info">
+
+                            <span>Email Address</span>
+                            <strong>{{ request.user.email }}</strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ROLE -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon orange-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+
+                                <path d="M5 12L10 17L20 7"
+                                      stroke="currentColor"
+                                      stroke-width="2.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="detail-info">
+
+                            <span>Account Role</span>
+                            <strong>STUDENT</strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- JOIN DATE -->
+
+                    <div class="detail-item full-width">
+
+                        <div class="detail-icon pink-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+
+                                <rect x="3" y="5" width="18" height="16" rx="2"
+                                      stroke="currentColor"
+                                      stroke-width="2"/>
+
+                                <path d="M16 3V7M8 3V7M3 10H21"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      stroke-linecap="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="detail-info">
+
+                            <span>Join Date</span>
+                            <strong>{{ request.user.date_joined }}</strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROFILE FOOTER -->
+
+            <div class="profile-footer">
+
+                <div class="footer-icon">✓</div>
+
+                <p>
+                    Your account information is securely displayed.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <div class="bottom-text">
+
+            <span>StudentAssign</span>
+            <span>•</span>
+            <span>Academic Portal</span>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= LOGOUT CONFIRMATION POPUP ================= -->
+
+<div class="logout-modal-overlay"
+     id="logoutModal"
+     aria-hidden="true">
+
+    <div class="logout-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="logoutTitle"
+         aria-describedby="logoutDescription">
+
+
+        <div class="logout-modal-icon">
+
+            <svg viewBox="0 0 24 24" fill="none">
+
+                <path d="M10 17L15 12L10 7"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M15 12H3"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+
+        <h2 id="logoutTitle">
+            Confirm Logout
+        </h2>
+
+
+        <p id="logoutDescription">
+
+            Are you sure you want to logout from your account?
+
+            You will need to login again to access your dashboard.
+
+        </p>
+
+
+        <div class="logout-modal-buttons">
+
+            <button type="button"
+                    class="cancel-logout"
+                    id="cancelLogout">
+
+                Cancel
+
+            </button>
+
+
+            <a href="{% url 'logout' %}"
+               class="confirm-logout">
+
+                Yes, Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const logoutTrigger = document.getElementById("logoutTrigger");
+
+    const logoutModal = document.getElementById("logoutModal");
+
+    const cancelLogout = document.getElementById("cancelLogout");
+
+
+    /* OPEN LOGOUT POPUP */
+
+    logoutTrigger.addEventListener("click", function () {
+
+        logoutModal.classList.add("show");
+
+        logoutModal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        cancelLogout.focus();
+
+    });
+
+
+    /* CLOSE LOGOUT POPUP */
+
+    function closeLogoutPopup() {
+
+        logoutModal.classList.remove("show");
+
+        logoutModal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        logoutTrigger.focus();
+
+    }
+
+
+    /* CANCEL BUTTON */
+
+    cancelLogout.addEventListener("click", function () {
+
+        closeLogoutPopup();
+
+    });
+
+
+    /* CLICK OUTSIDE POPUP */
+
+    logoutModal.addEventListener("click", function (event) {
+
+        if (event.target === logoutModal) {
+
+            closeLogoutPopup();
+
+        }
+
+    });
+
+
+    /* ESCAPE KEY */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            logoutModal.classList.contains("show")
+        ) {
+
+            closeLogoutPopup();
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

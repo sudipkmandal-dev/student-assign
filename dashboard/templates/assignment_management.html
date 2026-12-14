@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+Assignment Management
+</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 40px;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f4f7fb;
+        color: #1f2937;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        margin: 0 0 25px 0;
+        font-size: 36px;
+        color: #1e3a8a;
+        font-weight: 700;
+    }
+
+    .total {
+        font-size: 18px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 22px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    input[type="text"] {
+        width: 330px;
+        padding: 13px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+        background: white;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+        padding: 13px 26px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+    .table-card {
+        width: 100%;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #2563eb;
+        color: white;
+        padding: 17px 18px;
+        text-align: left;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 15px;
+        color: #374151;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover td {
+        background: #f8fafc;
+    }
+
+    td a {
+        display: inline-block;
+        padding: 7px 13px;
+        background: #eff6ff;
+        color: #2563eb;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    td a:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 35px !important;
+        color: #6b7280;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    /* Mobile Responsive */
+
+    @media (max-width: 768px) {
+
+        body {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        .search-box {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        input[type="text"] {
+            width: 100%;
+        }
+
+        button {
+            width: fit-content;
+        }
+
+        .table-card {
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 750px;
+        }
+    }
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<h1>
+Assignment Management
+</h1>
+
+
+<p class="total">
+Total Assignments: {{ assignments|length }}
+</p>
+
+
+<form method="GET" class="search-box">
+
+<input
+type="text"
+name="search"
+value="{{ search }}"
+placeholder="Search Assignment">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+
+<div class="table-card">
+
+<table>
+
+<tr>
+
+<th>
+Subject
+</th>
+
+<th>
+Title
+</th>
+
+<th>
+Teacher
+</th>
+
+<th>
+Due Date
+</th>
+
+<th>
+Action
+</th>
+
+</tr>
+
+
+{% for assignment in assignments %}
+
+<tr>
+
+<td>
+{{ assignment.subject }}
+</td>
+
+<td>
+{{ assignment.title }}
+</td>
+
+<td>
+{{ assignment.teacher_name }}
+</td>
+
+<td>
+{{ assignment.due_date }}
+</td>
+
+<td>
+
+<a href="{% url 'edit_assignment' assignment.id %}">
+Edit
+</a>
+
+<a href="{% url 'delete_assignment' assignment.id %}">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+
+{% empty %}
+
+<tr>
+
+<td colspan="5" class="no-data">
+
+No Assignment Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>
+

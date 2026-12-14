@@ -1,0 +1,1819 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | StudentAssign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .navbar {
+            width: 100%;
+            height: 92px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-bottom: 1px solid #e9edf5;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(31,41,75,.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: linear-gradient(135deg,#5145ed,#8038ed);
+            border-radius: 19px;
+            box-shadow: 0 8px 20px rgba(91,65,235,.22);
+        }
+
+        .brand-logo svg {
+            width: 33px;
+            height: 33px;
+            color: white;
+        }
+
+        .brand-text h2 {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            color: #42158f;
+        }
+
+        .brand-text h2 span {
+            color: #5545f5;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            font-weight: 600;
+            color: #8992a8;
+            margin-top: 4px;
+        }
+
+
+        /* ================= HEADER LOGOUT ================= */
+
+        .header-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 21px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            color: #e11d48;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .header-logout:hover {
+            background: #e11d48;
+            color: white;
+            border-color: #e11d48;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 17px rgba(225,29,72,.18);
+        }
+
+        .header-logout svg {
+            width: 18px;
+            height: 18px;
+        }
+
+
+        /* ================= MAIN LAYOUT ================= */
+
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: calc(100vh - 92px);
+            margin-top: 92px;
+        }
+
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 285px;
+            min-width: 285px;
+            height: calc(100vh - 92px);
+            padding: 28px 17px 20px;
+            background: white;
+            border-right: 1px solid #e7eaf1;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 92px;
+            left: 0;
+            overflow-y: auto;
+            z-index: 500;
+            scrollbar-width: thin;
+        }
+
+        .sidebar h3 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 12px;
+            margin: 4px 0 20px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+
+        .sidebar h3::before {
+            content: "";
+            width: 5px;
+            height: 21px;
+            background: #6554ed;
+            border-radius: 5px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .sidebar ul li {
+            width: 100%;
+            min-height: 58px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            transition: .25s ease;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            min-height: 58px;
+            padding: 10px 12px;
+            color: #26354b;
+            font-size: 14px;
+            font-weight: 650;
+            border-radius: 13px;
+            transition: .25s ease;
+        }
+
+        .menu-icon {
+            width: 39px;
+            height: 39px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f2f8;
+            border-radius: 11px;
+            color: #64748b;
+            font-size: 21px;
+            transition: .25s ease;
+        }
+
+        .sidebar ul li:hover,
+        .sidebar ul li.active {
+            background: #efedff;
+            border-color: #ded8ff;
+            box-shadow: 0 5px 14px rgba(81,69,237,.09);
+        }
+
+        .sidebar ul li:hover a,
+        .sidebar ul li.active a {
+            color: #5545ed;
+        }
+
+        .sidebar ul li:hover .menu-icon {
+            background: #e3deff;
+            color: #5545ed;
+        }
+
+        .sidebar ul li.active .menu-icon {
+            background: #6251ed;
+            color: white;
+        }
+
+        .sidebar-divider {
+            width: 100%;
+            height: 1px;
+            background: #e3e8f1;
+            margin: 23px 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 15px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f7f6ff;
+            border: 1px solid #e7e3ff;
+            border-radius: 13px;
+        }
+
+        .sidebar-footer-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,#6251ed,#9060ee);
+            border-radius: 11px;
+            color: white;
+            font-size: 22px;
+        }
+
+        .sidebar-footer strong {
+            display: block;
+            font-size: 13px;
+            color: #263248;
+        }
+
+        .sidebar-footer span {
+            display: block;
+            font-size: 11px;
+            color: #8993a9;
+            margin-top: 4px;
+        }
+
+
+        /* ================= MAIN CONTENT ================= */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            margin-left: 285px;
+            padding: 38px 35px 40px;
+            background:
+                radial-gradient(circle at 95% 5%,rgba(112,91,255,.08),transparent 30%),
+                #f5f7fc;
+            min-height: calc(100vh - 92px);
+        }
+
+
+        /* ================= TOP BAR ================= */
+
+        .dashboard-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-date {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .dashboard-date strong {
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .dashboard-date span {
+            font-size: 12px;
+            color: #8992a8;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .utility-btn {
+            border: 1px solid #e1e5ef;
+            background: white;
+            color: #475569;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .utility-btn:hover {
+            color: #5545ed;
+            border-color: #cfc7ff;
+            background: #f6f4ff;
+        }
+
+
+        /* ================= TEACHER PROFILE ================= */
+
+        .welcome-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            padding: 32px;
+            border: 1px solid #e9edf5;
+            border-radius: 20px;
+            box-shadow: 0 7px 22px rgba(31,41,75,.04);
+            margin-bottom: 27px;
+        }
+
+        .welcome-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg,#5145ed,#9b65f5,#c084fc);
+        }
+
+        .profile-layout {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-avatar {
+            width: 105px;
+            height: 105px;
+            min-width: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 28px;
+            background: linear-gradient(135deg,#5145ed,#9b55ed);
+            color: white;
+            font-size: 40px;
+            font-weight: 800;
+            box-shadow: 0 12px 25px rgba(96,73,237,.24);
+            border: 5px solid #f0edff;
+        }
+
+        .profile-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            background: #f1efff;
+            border: 1px solid #e4dfff;
+            border-radius: 30px;
+            color: #6049ed;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .profile-label span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #7157ed;
+        }
+
+        .welcome-card h1 {
+            color: #263248;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .welcome-card h1 span {
+            color: #6049ed;
+        }
+
+        .profile-subtitle {
+            color: #8992a8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 13px;
+            margin-top: 27px;
+        }
+
+        .profile-info {
+            min-width: 0;
+            padding: 16px;
+            background: #f9faff;
+            border: 1px solid #edf0f7;
+            border-radius: 13px;
+            transition: .25s ease;
+        }
+
+        .profile-info:hover {
+            border-color: #dcd5ff;
+            background: #f7f5ff;
+            transform: translateY(-2px);
+        }
+
+        .info-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            color: #263248;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .copy-email {
+            padding: 6px 9px;
+            border: 1px solid #e1dcff;
+            border-radius: 7px;
+            color: #6049ed;
+            background: #f5f3ff;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .copy-email:hover {
+            background: #6049ed;
+            color: white;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            color: #15803d;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .welcome-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 12px;
+            background: #f4f2ff;
+            border: 1px solid #e5e0ff;
+            border-radius: 9px;
+            color: #6049ed;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+
+        /* ================= LOGOUT MODAL ================= */
+
+        .logout-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15,23,42,.58);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: .25s ease;
+            z-index: 5000;
+        }
+
+        .logout-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .logout-modal {
+            width: 100%;
+            max-width: 420px;
+            padding: 32px 28px;
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(15,23,42,.25);
+            transform: translateY(20px) scale(.97);
+            transition: .25s ease;
+        }
+
+        .logout-overlay.show .logout-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .logout-modal-icon {
+            width: 67px;
+            height: 67px;
+            margin: 0 auto 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff1f2;
+            border-radius: 20px;
+            color: #e11d48;
+            font-size: 30px;
+        }
+
+        .logout-modal h2 {
+            color: #1e293b;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .logout-modal p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .logout-modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 13px 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .cancel-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .confirm-logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e11d48;
+            color: white;
+        }
+
+        .confirm-logout-btn:hover {
+            background: #be123c;
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= SCROLL TOP ================= */
+
+        .scroll-top {
+            position: fixed;
+            right: 24px;
+            bottom: 85px;
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 12px;
+            background: #6049ed;
+            color: white;
+            font-size: 21px;
+            box-shadow: 0 6px 18px rgba(96,73,237,.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: .25s ease;
+            z-index: 900;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+
+        /* ================= TABLET ================= */
+
+        @media (max-width: 1100px) {
+
+            .sidebar {
+                width: 250px;
+                min-width: 250px;
+            }
+
+            .main-content {
+                margin-left: 250px;
+                padding: 30px 22px 35px;
+            }
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 225px;
+                min-width: 225px;
+                padding: 23px 12px;
+            }
+
+            .sidebar ul li a {
+                font-size: 12px;
+            }
+
+            .main-content {
+                margin-left: 225px;
+                padding: 25px 17px 30px;
+            }
+
+            .profile-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-avatar {
+                width: 85px;
+                height: 85px;
+                min-width: 85px;
+                font-size: 32px;
+            }
+
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                height: 76px;
+                padding: 10px 14px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand-logo {
+                width: 43px;
+                height: 43px;
+                border-radius: 12px;
+            }
+
+            .brand-logo svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-text p {
+                font-size: 9px;
+            }
+
+            .header-logout {
+                padding: 10px 12px;
+                gap: 5px;
+                font-size: 11px;
+                border-radius: 9px;
+            }
+
+            .container {
+                margin-top: 76px;
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: 100%;
+                min-width: 100%;
+                max-width: 100%;
+                height: auto;
+                max-height: 290px;
+                padding: 19px 13px;
+                border-right: none;
+                border-bottom: 1px solid #e7eaf1;
+                overflow-y: auto;
+            }
+
+            .sidebar ul {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 8px;
+            }
+
+            .sidebar ul li {
+                min-height: 49px;
+            }
+
+            .sidebar ul li a {
+                min-height: 49px;
+                padding: 6px;
+                gap: 7px;
+                font-size: 11px;
+            }
+
+            .menu-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 17px;
+            }
+
+            .sidebar h3 {
+                font-size: 12px;
+                margin-bottom: 13px;
+            }
+
+            .sidebar-divider {
+                margin: 16px 0;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+                min-height: calc(100vh - 76px);
+                padding: 23px 13px 30px;
+            }
+
+            .dashboard-topbar {
+                align-items: flex-start;
+            }
+
+            .topbar-actions {
+                width: 100%;
+            }
+
+            .utility-btn {
+                flex: 1;
+            }
+
+            .welcome-card {
+                padding: 23px 17px;
+            }
+
+            .profile-layout {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px;
+            }
+
+            .profile-avatar {
+                width: 78px;
+                height: 78px;
+                min-width: 78px;
+                border-radius: 22px;
+                font-size: 29px;
+            }
+
+            .welcome-card h1 {
+                font-size: 21px;
+            }
+
+            .profile-info-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-top: 21px;
+            }
+
+            .profile-info {
+                padding: 14px;
+            }
+
+            .welcome-meta {
+                gap: 8px;
+            }
+
+            .meta-chip {
+                font-size: 10px;
+            }
+
+            .logout-modal {
+                padding: 27px 19px;
+            }
+
+            .logout-modal h2 {
+                font-size: 19px;
+            }
+
+        }
+
+
+        @media (max-width: 350px) {
+
+            .brand-text h2 {
+                font-size: 13px;
+            }
+
+            .brand-logo {
+                width: 37px;
+                height: 37px;
+            }
+
+            .header-logout {
+                padding: 8px;
+                font-size: 10px;
+            }
+
+            .welcome-card h1 {
+                font-size: 18px;
+            }
+
+            .logout-modal-actions {
+                flex-direction: column;
+            }
+
+        }
+
+
+        @media (min-width: 1500px) {
+
+            .sidebar {
+                width: 300px;
+                min-width: 300px;
+            }
+
+            .main-content {
+                margin-left: 300px;
+                padding: 45px 50px 40px;
+            }
+
+        }
+
+
+        /* ================= PRINT ================= */
+
+        @media print {
+
+            .navbar,
+            .sidebar,
+            .topbar-actions,
+            .scroll-top,
+            .logout-overlay {
+                display: none !important;
+            }
+
+            .container {
+                margin: 0;
+            }
+
+            .main-content {
+                margin: 0;
+                padding: 15px;
+                background: white;
+            }
+
+            .welcome-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+        }
+
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="navbar">
+
+        <a href="{% url 'teacher_dashboard' %}" class="brand">
+
+            <div class="brand-logo">
+
+                <svg viewBox="0 0 24 24" fill="none">
+
+                    <path d="M2 9L12 4L22 9L12 14L2 9Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linejoin="round"/>
+
+                    <path d="M6 11V16C9.5 19 14.5 19 18 16V11"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <path d="M22 9V15"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+
+            <div class="brand-text">
+
+                <h2>Student<span>Assign</span></h2>
+
+                <p>Academic Portal</p>
+
+            </div>
+
+        </a>
+
+
+        <div class="header-actions">
+
+            <button type="button"
+                    class="header-logout"
+                    id="openLogoutModal"
+                    aria-label="Open logout confirmation">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+
+                    <polyline points="16 17 21 12 16 7"/>
+
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+
+                </svg>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="container">
+
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <h3>TEACHER MENU</h3>
+
+            <ul>
+
+                <li class="active">
+
+                    <a href="{% url 'teacher_dashboard' %}">
+
+                        <span class="menu-icon">▦</span>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{% url 'create_assignment' %}">
+
+                        <span class="menu-icon">＋</span>
+
+                        Create Assignment
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{% url 'my_assignments' %}">
+
+                        <span class="menu-icon">▤</span>
+
+                        My Assignments
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{% url 'create_quiz' %}">
+
+                        <span class="menu-icon">▧</span>
+
+                        Create Online Quiz
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{% url 'my_quizzes' %}">
+
+                        <span class="menu-icon">▥</span>
+
+                        My Quizzes & Results
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{% url 'teacher_submissions' %}">
+
+                        <span class="menu-icon">☑</span>
+
+                        Submitted Assignments
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <h3>ACCOUNT</h3>
+
+            <ul>
+
+                <li>
+
+                    <a href="#">
+
+                        <span class="menu-icon">♙</span>
+
+                        Profile
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-footer-icon">✦</div>
+
+                <div>
+
+                    <strong>StudentAssign</strong>
+
+                    <span>Academic Portal</span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content" id="mainContent">
+
+
+            <!-- ================= TOP BAR ================= -->
+
+            <div class="dashboard-topbar">
+
+                <div class="dashboard-date">
+
+                    <strong id="currentDate">Loading date...</strong>
+
+                    <span id="currentTime">Loading time...</span>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button type="button"
+                            class="utility-btn"
+                            id="printDashboard">
+
+                        🖨 Print Dashboard
+
+                    </button>
+
+
+                    <button type="button"
+                            class="utility-btn"
+                            id="refreshDashboard">
+
+                        ↻ Refresh Page
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= TEACHER PROFILE ================= -->
+
+            <section class="welcome-card">
+
+
+                <div class="profile-layout">
+
+
+                    <div class="profile-avatar" id="profileAvatar">
+
+                        {{ request.user.username|first|upper }}
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+
+                        <span class="profile-label">
+
+                            <span></span>
+
+                            VERIFIED TEACHER ACCOUNT
+
+                        </span>
+
+
+                        <h1>
+
+                            <span id="greetingText">Welcome</span>,
+
+                            {{ request.user.username }} 👋
+
+                        </h1>
+
+
+                        <p class="profile-subtitle">
+
+                            Welcome to your professional teaching workspace.
+
+                            Manage assignments, quizzes and student submissions from here.
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="profile-info-grid">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="profile-info">
+
+                        <span class="info-label">
+
+                            Full Name
+
+                        </span>
+
+
+                        <div class="info-value">
+
+                            {{ request.user.get_full_name|default:request.user.username }}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="profile-info">
+
+                        <span class="info-label">
+
+                            Email Address
+
+                        </span>
+
+
+                        <div class="email-row">
+
+                            <span class="info-value" id="teacherEmail">
+
+                                {{ request.user.email|default:"Not provided" }}
+
+                            </span>
+
+
+                            <button type="button"
+                                    class="copy-email"
+                                    id="copyEmail">
+
+                                Copy Email
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACCOUNT ROLE -->
+
+                    <div class="profile-info">
+
+                        <span class="info-label">
+
+                            Account Role
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="role-badge">
+
+                                ✦ {{ profile.role|default:"Teacher" }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PROFILE STATUS -->
+
+                <div class="welcome-meta">
+
+                    <span class="meta-chip">
+
+                        ✦ Teacher Workspace
+
+                    </span>
+
+
+                    <span class="meta-chip">
+
+                        <span class="status-dot"></span>
+
+                        Dashboard Active
+
+                    </span>
+
+
+                    <span class="meta-chip">
+
+                        ◷ Live Clock
+
+                    </span>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ================= LOGOUT POPUP ================= -->
+
+    <div class="logout-overlay"
+         id="logoutOverlay"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="logoutTitle"
+         aria-describedby="logoutDescription">
+
+
+        <div class="logout-modal">
+
+
+            <div class="logout-modal-icon">
+
+                ⇥
+
+            </div>
+
+
+            <h2 id="logoutTitle">
+
+                Confirm Logout
+
+            </h2>
+
+
+            <p id="logoutDescription">
+
+                Are you sure you want to logout from your Teacher Dashboard?
+
+                You will need to login again to access your account.
+
+            </p>
+
+
+            <div class="logout-modal-actions">
+
+
+                <button type="button"
+                        class="modal-btn cancel-btn"
+                        id="cancelLogout">
+
+                    No, Stay
+
+                </button>
+
+
+                <a href="{% url 'logout' %}"
+                   class="modal-btn confirm-logout-btn"
+                   id="confirmLogout">
+
+                    Yes, Logout
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         aria-live="polite">
+    </div>
+
+
+
+    <!-- ================= SCROLL TO TOP ================= -->
+
+    <button type="button"
+            class="scroll-top"
+            id="scrollTop"
+            aria-label="Scroll to top">
+
+        ↑
+
+    </button>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+            /* ================= TOAST ================= */
+
+            const toast = document.getElementById("toast");
+
+            let toastTimeout;
+
+
+            function showToast(message) {
+
+                toast.textContent = message;
+
+                toast.classList.add("show");
+
+                clearTimeout(toastTimeout);
+
+                toastTimeout = setTimeout(function () {
+
+                    toast.classList.remove("show");
+
+                }, 2500);
+
+            }
+
+
+
+            /* ================= LOGOUT MODAL ================= */
+
+            const logoutOverlay = document.getElementById("logoutOverlay");
+
+            const openLogoutModal = document.getElementById("openLogoutModal");
+
+            const cancelLogout = document.getElementById("cancelLogout");
+
+            const confirmLogout = document.getElementById("confirmLogout");
+
+            let previousFocus = null;
+
+
+            function showLogoutModal() {
+
+                previousFocus = document.activeElement;
+
+                logoutOverlay.classList.add("show");
+
+                logoutOverlay.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+
+                cancelLogout.focus();
+
+            }
+
+
+            function hideLogoutModal() {
+
+                logoutOverlay.classList.remove("show");
+
+                logoutOverlay.setAttribute("aria-hidden", "true");
+
+                document.body.style.overflow = "";
+
+                if (previousFocus) {
+
+                    previousFocus.focus();
+
+                }
+
+            }
+
+
+            openLogoutModal.addEventListener("click", showLogoutModal);
+
+            cancelLogout.addEventListener("click", hideLogoutModal);
+
+
+            logoutOverlay.addEventListener("click", function (event) {
+
+                if (event.target === logoutOverlay) {
+
+                    hideLogoutModal();
+
+                }
+
+            });
+
+
+            document.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    logoutOverlay.classList.contains("show")
+                ) {
+
+                    hideLogoutModal();
+
+                }
+
+            });
+
+
+            confirmLogout.addEventListener("click", function () {
+
+                confirmLogout.style.opacity = ".7";
+
+                confirmLogout.textContent = "Logging out...";
+
+            });
+
+
+
+            /* ================= LIVE DATE AND TIME ================= */
+
+            const currentDate = document.getElementById("currentDate");
+
+            const currentTime = document.getElementById("currentTime");
+
+
+            function updateDateTime() {
+
+                const now = new Date();
+
+
+                currentDate.textContent = now.toLocaleDateString("en-IN", {
+
+                    weekday: "long",
+
+                    day: "numeric",
+
+                    month: "long",
+
+                    year: "numeric"
+
+                });
+
+
+                currentTime.textContent = now.toLocaleTimeString("en-IN", {
+
+                    hour: "2-digit",
+
+                    minute: "2-digit",
+
+                    second: "2-digit"
+
+                });
+
+            }
+
+
+            updateDateTime();
+
+            setInterval(updateDateTime, 1000);
+
+
+
+            /* ================= DYNAMIC GREETING ================= */
+
+            const greetingText = document.getElementById("greetingText");
+
+            const currentHour = new Date().getHours();
+
+
+            if (currentHour < 12) {
+
+                greetingText.textContent = "Good Morning";
+
+            } else if (currentHour < 17) {
+
+                greetingText.textContent = "Good Afternoon";
+
+            } else {
+
+                greetingText.textContent = "Good Evening";
+
+            }
+
+
+
+            /* ================= COPY EMAIL ================= */
+
+            const copyEmailButton = document.getElementById("copyEmail");
+
+            const teacherEmail = document.getElementById("teacherEmail");
+
+
+            copyEmailButton.addEventListener("click", async function () {
+
+                const email = teacherEmail.textContent.trim();
+
+
+                if (!email || email === "Not provided") {
+
+                    showToast("Email address is not available.");
+
+                    return;
+
+                }
+
+
+                try {
+
+                    await navigator.clipboard.writeText(email);
+
+                    showToast("Email address copied successfully!");
+
+                } catch (error) {
+
+                    const temporaryInput = document.createElement("textarea");
+
+                    temporaryInput.value = email;
+
+                    temporaryInput.style.position = "fixed";
+
+                    temporaryInput.style.opacity = "0";
+
+                    document.body.appendChild(temporaryInput);
+
+                    temporaryInput.select();
+
+
+                    const copied = document.execCommand("copy");
+
+                    temporaryInput.remove();
+
+
+                    showToast(
+
+                        copied
+
+                            ? "Email address copied successfully!"
+
+                            : "Unable to copy email."
+
+                    );
+
+                }
+
+            });
+
+
+
+            /* ================= PRINT DASHBOARD ================= */
+
+            document.getElementById("printDashboard")
+
+                .addEventListener("click", function () {
+
+                    window.print();
+
+                });
+
+
+
+            /* ================= REFRESH DASHBOARD ================= */
+
+            document.getElementById("refreshDashboard")
+
+                .addEventListener("click", function () {
+
+                    window.location.reload();
+
+                });
+
+
+
+            /* ================= SCROLL TO TOP ================= */
+
+            const scrollTopButton = document.getElementById("scrollTop");
+
+
+            window.addEventListener("scroll", function () {
+
+                if (window.scrollY > 300) {
+
+                    scrollTopButton.classList.add("show");
+
+                } else {
+
+                    scrollTopButton.classList.remove("show");
+
+                }
+
+            });
+
+
+            scrollTopButton.addEventListener("click", function () {
+
+                window.scrollTo({
+
+                    top: 0,
+
+                    behavior: "smooth"
+
+                });
+
+            });
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>

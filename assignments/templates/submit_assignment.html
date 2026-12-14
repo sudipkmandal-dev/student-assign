@@ -1,0 +1,1117 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Assignment | StudentAssign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; }
+
+        /* HEADER */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 92px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-bottom: 1px solid #e9edf5;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #5145ed, #8038ed);
+            border-radius: 19px;
+            box-shadow: 0 8px 20px rgba(91,65,235,.22);
+        }
+
+        .brand-logo svg {
+            width: 33px;
+            height: 33px;
+            color: white;
+        }
+
+        .brand-text h2 {
+            font-size: 23px;
+            font-weight: 800;
+            color: #42158f;
+        }
+
+        .brand-text h2 span { color: #5545f5; }
+
+        .brand-text p {
+            font-size: 12px;
+            color: #8992a8;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 25px;
+            background: linear-gradient(135deg, #5145ed, #6848ed);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 13px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 7px 18px rgba(81,69,237,.22);
+            transition: .3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 23px rgba(81,69,237,.32);
+        }
+
+        .logout-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            padding-top: 92px;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 92px;
+            left: 0;
+            width: 285px;
+            height: calc(100vh - 92px);
+            padding: 28px 17px 20px;
+            background: #fff;
+            border-right: 1px solid #e7eaf1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 500;
+        }
+
+        .sidebar h3 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 12px;
+            margin: 4px 0 20px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+
+        .sidebar h3::before {
+            content: "";
+            width: 5px;
+            height: 21px;
+            background: #6554ed;
+            border-radius: 5px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sidebar ul li {
+            min-height: 58px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            transition: .25s;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 58px;
+            padding: 10px 12px;
+            color: #26354b;
+            font-size: 14px;
+            font-weight: 650;
+            border-radius: 13px;
+        }
+
+        .menu-icon {
+            width: 39px;
+            height: 39px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f2f8;
+            border-radius: 11px;
+            color: #64748b;
+            font-size: 21px;
+        }
+
+        .sidebar ul li:hover,
+        .sidebar ul li.active {
+            background: #efedff;
+            border-color: #ded8ff;
+            box-shadow: 0 5px 14px rgba(81,69,237,.09);
+        }
+
+        .sidebar ul li:hover a,
+        .sidebar ul li.active a {
+            color: #5545ed;
+        }
+
+        .sidebar ul li:hover .menu-icon,
+        .sidebar ul li.active .menu-icon {
+            background: #6251ed;
+            color: white;
+        }
+
+        .sidebar-divider {
+            width: 100%;
+            height: 1px;
+            background: #e3e8f1;
+            margin: 23px 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 15px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f7f6ff;
+            border: 1px solid #e7e3ff;
+            border-radius: 13px;
+        }
+
+        .sidebar-footer-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6251ed, #9060ee);
+            border-radius: 11px;
+            color: white;
+            font-size: 22px;
+        }
+
+        .sidebar-footer strong {
+            display: block;
+            font-size: 13px;
+            color: #263248;
+        }
+
+        .sidebar-footer span {
+            display: block;
+            font-size: 11px;
+            color: #8993a9;
+            margin-top: 4px;
+        }
+
+        /* MAIN CONTENT */
+
+        .content {
+            width: calc(100% - 285px);
+            min-height: calc(100vh - 92px);
+            margin-left: 285px;
+            padding: 38px 35px;
+            background:
+                radial-gradient(circle at 95% 5%, rgba(112,91,255,.08), transparent 30%),
+                #f5f7fc;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .page-heading h1 span { color: #6049ed; }
+
+        .page-heading p {
+            color: #8490a6;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .page-badge {
+            padding: 10px 17px;
+            background: #efedff;
+            color: #6049ed;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ASSIGNMENT FORM CARD */
+
+        .assignment-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .assignment-card {
+            background: white;
+            border: 1px solid #e9edf5;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(31,41,75,.06);
+        }
+
+        .assignment-card-header {
+            padding: 27px 32px;
+            background: linear-gradient(135deg, #5145ed, #8050ec);
+            color: white;
+        }
+
+        .assignment-card-header h2 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .assignment-card-header p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.85);
+        }
+
+        .assignment-form {
+            padding: 32px;
+        }
+
+        .assignment-info {
+            padding: 19px 21px;
+            margin-bottom: 28px;
+            background: #f5f3ff;
+            border: 1px solid #e6e0ff;
+            border-left: 5px solid #6251ed;
+            border-radius: 12px;
+        }
+
+        .assignment-info .info-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #8275d9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .assignment-info h3 {
+            font-size: 19px;
+            color: #34266f;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 11px;
+            color: #34415a;
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        /* FILE UPLOAD */
+
+        .upload-box {
+            position: relative;
+            width: 100%;
+            padding: 30px 20px;
+            background: #fafaff;
+            border: 2px dashed #c9c1ff;
+            border-radius: 15px;
+            text-align: center;
+            transition: .25s;
+        }
+
+        .upload-box:hover {
+            background: #f3f0ff;
+            border-color: #6554ed;
+        }
+
+        .upload-icon {
+            width: 57px;
+            height: 57px;
+            margin: 0 auto 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #efedff;
+            border-radius: 15px;
+            color: #6049ed;
+            font-size: 27px;
+        }
+
+        .upload-box h3 {
+            color: #34415a;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .upload-box p {
+            color: #8993a9;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            margin-top: 17px;
+            padding: 11px;
+            background: white;
+            border: 1px solid #e0e4ed;
+            border-radius: 9px;
+            color: #475569;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        input[type="file"]:focus {
+            outline: 2px solid #c9c1ff;
+            border-color: #6554ed;
+        }
+
+        /* COMMENT */
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 150px;
+            padding: 16px;
+            background: #fafbff;
+            border: 1px solid #dfe4ee;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #34415a;
+            resize: vertical;
+            outline: none;
+            transition: .25s;
+        }
+
+        textarea:focus {
+            background: white;
+            border-color: #6554ed;
+            box-shadow: 0 0 0 4px rgba(98,81,237,.10);
+        }
+
+        textarea::placeholder {
+            color: #a0a8b8;
+        }
+
+        .form-note {
+            margin-top: 9px;
+            color: #929bad;
+            font-size: 11px;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding-top: 23px;
+            margin-top: 27px;
+            border-top: 1px solid #edf0f6;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 49px;
+            padding: 13px 27px;
+            background: linear-gradient(135deg, #5145ed, #8050ec);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            box-shadow: 0 7px 17px rgba(81,69,237,.20);
+            transition: .25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 23px rgba(81,69,237,.30);
+        }
+
+        /* LOGOUT POPUP */
+
+        .logout-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20,27,45,.58);
+            backdrop-filter: blur(7px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: .25s;
+        }
+
+        .logout-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .logout-modal {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 24px;
+            padding: 38px 30px;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0,0,0,.22);
+            transform: translateY(20px) scale(.96);
+            transition: .3s;
+        }
+
+        .logout-modal-overlay.show .logout-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .logout-modal-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #efedff;
+            border-radius: 20px;
+            color: #6049ed;
+            font-size: 30px;
+        }
+
+        .logout-modal h2 {
+            font-size: 25px;
+            color: #202b3e;
+            margin-bottom: 13px;
+        }
+
+        .logout-modal p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #8490a6;
+            margin-bottom: 27px;
+        }
+
+        .logout-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .cancel-logout-btn,
+        .confirm-logout-btn {
+            min-height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .cancel-logout-btn {
+            background: #f0f2f7;
+            color: #475569;
+        }
+
+        .confirm-logout-btn {
+            background: linear-gradient(135deg, #5145ed, #8044ed);
+            color: white;
+        }
+
+        .cancel-logout-btn:hover,
+        .confirm-logout-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+            .sidebar {
+                width: 250px;
+            }
+
+            .content {
+                width: calc(100% - 250px);
+                margin-left: 250px;
+                padding: 30px 22px;
+            }
+        }
+
+        @media(max-width:750px) {
+            .sidebar {
+                width: 225px;
+                padding: 23px 12px;
+            }
+
+            .content {
+                width: calc(100% - 225px);
+                margin-left: 225px;
+                padding: 25px 17px;
+            }
+
+            .sidebar ul li a {
+                font-size: 12px;
+            }
+
+            .assignment-form {
+                padding: 24px;
+            }
+
+            .assignment-card-header {
+                padding: 23px;
+            }
+        }
+
+        @media(max-width:550px) {
+            .navbar {
+                height: 76px;
+                padding: 10px 14px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand-logo {
+                width: 43px;
+                height: 43px;
+                border-radius: 12px;
+            }
+
+            .brand-logo svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-text p {
+                font-size: 9px;
+            }
+
+            .logout-btn {
+                padding: 10px 12px;
+                font-size: 11px;
+                gap: 5px;
+            }
+
+            .container {
+                padding-top: 76px;
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: 100%;
+                height: auto;
+                max-height: 290px;
+                padding: 19px 13px;
+                border-right: none;
+                border-bottom: 1px solid #e7eaf1;
+            }
+
+            .sidebar ul {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 8px;
+            }
+
+            .sidebar ul li,
+            .sidebar ul li a {
+                min-height: 49px;
+            }
+
+            .sidebar ul li a {
+                padding: 6px;
+                gap: 7px;
+                font-size: 11px;
+            }
+
+            .menu-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 17px;
+            }
+
+            .sidebar h3 {
+                font-size: 12px;
+                margin-bottom: 13px;
+            }
+
+            .sidebar-divider {
+                margin: 16px 0;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .content {
+                width: 100%;
+                margin-left: 0;
+                padding: 23px 13px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .page-heading p {
+                font-size: 11px;
+            }
+
+            .assignment-card-header {
+                padding: 21px 18px;
+            }
+
+            .assignment-card-header h2 {
+                font-size: 18px;
+            }
+
+            .assignment-form {
+                padding: 20px 16px;
+            }
+
+            .assignment-info h3 {
+                font-size: 16px;
+            }
+
+            .upload-box {
+                padding: 23px 13px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+
+            .logout-modal {
+                padding: 30px 19px;
+            }
+        }
+
+        @media(max-width:350px) {
+            .brand-text h2 {
+                font-size: 13px;
+            }
+
+            .logout-btn {
+                padding: 9px;
+                font-size: 10px;
+            }
+
+            .logout-modal-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(min-width:1500px) {
+            .sidebar {
+                width: 300px;
+            }
+
+            .content {
+                width: calc(100% - 300px);
+                margin-left: 300px;
+                padding: 45px 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="navbar">
+
+    <a href="{% url 'student_dashboard' %}" class="brand">
+
+        <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M2 9L12 4L22 9L12 14L2 9Z"
+                      stroke="currentColor" stroke-width="2"
+                      stroke-linejoin="round"/>
+                <path d="M6 11V16C9.5 19 14.5 19 18 16V11"
+                      stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round"/>
+                <path d="M22 9V15"
+                      stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="brand-text">
+            <h2>Student<span>Assign</span></h2>
+            <p>Academic Portal</p>
+        </div>
+
+    </a>
+
+    <button type="button" class="logout-btn" id="logoutTrigger">
+        Logout
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10 17L15 12L10 7"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 12H3"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+            <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+    </button>
+
+</header>
+
+<!-- MAIN LAYOUT -->
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h3>MAIN MENU</h3>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'student_dashboard' %}">
+                    <span class="menu-icon">▦</span>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'assignment_list' %}">
+                    <span class="menu-icon">▤</span>
+                    Assignments
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="{% url 'submitted_assignments' %}">
+                    <span class="menu-icon">☑</span>
+                    Submitted Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_results' %}">
+                    <span class="menu-icon">▥</span>
+                    My Results
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'quiz_list' %}">
+                    <span class="menu-icon">▧</span>
+                    Online Quiz
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <h3>ACCOUNT</h3>
+
+        <ul>
+            <li>
+                <a href="{% url 'student_profile' %}">
+                    <span class="menu-icon">♙</span>
+                    Profile
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-icon">✦</div>
+            <div>
+                <strong>StudentAssign</strong>
+                <span>Academic Portal</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- PAGE CONTENT -->
+
+    <main class="content">
+
+        <div class="assignment-container">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Submit <span>Assignment</span></h1>
+                    <p>Upload your completed work and submit it to your teacher.</p>
+                </div>
+
+                <div class="page-badge">
+                    ✦ Assignment Submission
+                </div>
+            </div>
+
+            <div class="assignment-card">
+
+                <div class="assignment-card-header">
+                    <h2>📤 Submit Your Work</h2>
+                    <p>Complete the submission form below. Make sure your uploaded file is correct before submitting.</p>
+                </div>
+
+                <form method="POST"
+                      enctype="multipart/form-data"
+                      class="assignment-form">
+
+                    {% csrf_token %}
+
+                    <div class="assignment-info">
+                        <span class="info-label">Selected Assignment</span>
+                        <h3>{{ assignment.title }}</h3>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Upload Assignment File
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="upload-box">
+
+                            <div class="upload-icon">📁</div>
+
+                            <h3>Choose your assignment file</h3>
+
+                            <p>
+                                Select the completed assignment file from your device.
+                            </p>
+
+                            <input
+                                type="file"
+                                name="submission_file"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="comment">
+                            Additional Comment
+                            <span style="color:#8993a9;font-weight:400;">(Optional)</span>
+                        </label>
+
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            rows="5"
+                            placeholder="Write any additional information for your teacher..."
+                        ></textarea>
+
+                        <p class="form-note">
+                            You can add a short message or note related to your submission.
+                        </p>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="submit-btn">
+                            Submit Assignment
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- LOGOUT POPUP -->
+
+<div class="logout-modal-overlay" id="logoutModal" aria-hidden="true">
+
+    <div class="logout-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="logoutTitle">
+
+        <div class="logout-modal-icon">↪</div>
+
+        <h2 id="logoutTitle">Confirm Logout</h2>
+
+        <p>
+            Are you sure you want to logout from your account?
+            You will need to login again to access your dashboard.
+        </p>
+
+        <div class="logout-modal-actions">
+
+            <button type="button"
+                    class="cancel-logout-btn"
+                    id="cancelLogout">
+                Cancel
+            </button>
+
+            <a href="{% url 'logout' %}"
+               class="confirm-logout-btn">
+                Yes, Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const logoutTrigger = document.getElementById("logoutTrigger");
+    const logoutModal = document.getElementById("logoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+
+    logoutTrigger.addEventListener("click", function () {
+        logoutModal.classList.add("show");
+        logoutModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        cancelLogout.focus();
+    });
+
+    function closeLogoutPopup() {
+        logoutModal.classList.remove("show");
+        logoutModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        logoutTrigger.focus();
+    }
+
+    cancelLogout.addEventListener("click", closeLogoutPopup);
+
+    logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+            closeLogoutPopup();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (
+            event.key === "Escape" &&
+            logoutModal.classList.contains("show")
+        ) {
+            closeLogoutPopup();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

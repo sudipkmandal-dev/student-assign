@@ -1,0 +1,423 @@
+
+{% extends "quiz_base.html" %}
+
+{% block title %}Quiz Result{% endblock %}
+
+{% block content %}
+
+<style>
+    .result-page,
+    .result-page * {
+        box-sizing: border-box;
+    }
+
+    .result-page {
+        width: 100%;
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 30px 24px 50px;
+        color: #1e293b;
+    }
+
+    /* Result Header */
+
+    .result-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 40px 30px;
+        margin-bottom: 28px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed, #9333ea);
+        color: #ffffff;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.20);
+    }
+
+    .result-hero::before,
+    .result-hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.09);
+    }
+
+    .result-hero::before {
+        width: 190px;
+        height: 190px;
+        top: -85px;
+        left: -65px;
+    }
+
+    .result-hero::after {
+        width: 230px;
+        height: 230px;
+        bottom: -130px;
+        right: -65px;
+    }
+
+    .result-icon {
+        position: relative;
+        z-index: 1;
+        font-size: 43px;
+        margin-bottom: 12px;
+    }
+
+    .result-hero h1 {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 10px;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .result-hero h2 {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 22px;
+        color: rgba(255, 255, 255, 0.90);
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .result-score {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        padding: 14px 30px;
+        margin-bottom: 17px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.15);
+        font-size: 35px;
+        font-weight: 850;
+        letter-spacing: 1px;
+    }
+
+    .result-percentage {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .result-percentage strong {
+        font-size: 19px;
+        color: #ffffff;
+    }
+
+    /* Answer Review */
+
+    .review-card {
+        padding: 28px;
+        border: 1px solid #e8eaf3;
+        border-radius: 19px;
+        background: #ffffff;
+        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.045);
+    }
+
+    .review-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 20px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #eef0f6;
+    }
+
+    .review-header h2 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .review-label {
+        padding: 7px 13px;
+        border-radius: 20px;
+        background: #eef2ff;
+        color: #4f46e5;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* Individual Answer */
+
+    .answer-card {
+        padding: 21px;
+        margin-bottom: 17px;
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid #ef4444;
+        border-radius: 13px;
+        background: #ffffff;
+    }
+
+    .answer-card.correct {
+        border-left-color: #16a34a;
+        background: #f8fdf9;
+    }
+
+    .answer-question {
+        margin: 0 0 17px;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 750;
+        line-height: 1.7;
+    }
+
+    .answer-detail {
+        margin: 10px 0;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .answer-detail strong {
+        color: #334155;
+    }
+
+    .answer-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        margin-top: 8px;
+        border-radius: 20px;
+        background: #fee2e2;
+        color: #b91c1c;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .answer-card.correct .answer-status {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    /* Back Button */
+
+    .result-actions {
+        display: flex;
+        justify-content: flex-start;
+        padding-top: 12px;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 21px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 750;
+        text-decoration: none;
+        box-shadow: 0 6px 15px rgba(79, 70, 229, 0.20);
+        transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 20px rgba(79, 70, 229, 0.28);
+        color: #ffffff;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+        .result-page {
+            padding: 22px 15px 35px;
+        }
+
+        .result-hero {
+            padding: 32px 20px;
+        }
+
+        .result-hero h1 {
+            font-size: 25px;
+        }
+
+        .result-score {
+            font-size: 29px;
+        }
+
+        .review-card {
+            padding: 21px 16px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .result-page {
+            padding: 16px 12px 28px;
+        }
+
+        .result-hero {
+            padding: 27px 16px;
+            border-radius: 17px;
+        }
+
+        .result-hero h1 {
+            font-size: 23px;
+        }
+
+        .result-hero h2 {
+            font-size: 15px;
+        }
+
+        .result-score {
+            padding: 12px 23px;
+            font-size: 26px;
+        }
+
+        .review-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .review-header h2 {
+            font-size: 19px;
+        }
+
+        .answer-card {
+            padding: 17px 14px;
+        }
+
+        .answer-question {
+            font-size: 14px;
+        }
+
+        .answer-detail {
+            font-size: 13px;
+        }
+
+        .back-btn {
+            width: 100%;
+        }
+
+        .result-actions {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="result-page">
+
+    <!-- Result Summary -->
+
+    <div class="result-hero">
+
+        <div class="result-icon">🎉</div>
+
+        <h1>Quiz Result</h1>
+
+        <h2>{{ attempt.quiz.title }}</h2>
+
+        <div class="result-score">
+            {{ attempt.score }} / {{ attempt.total_marks }}
+        </div>
+
+        <p class="result-percentage">
+            <strong>{{ attempt.percentage }}%</strong>
+            <br>
+            Submitted {{ attempt.submitted_at }}
+        </p>
+
+    </div>
+
+
+    <!-- Answer Review -->
+
+    <div class="review-card">
+
+        <div class="review-header">
+
+            <h2>Answer Review</h2>
+
+            <span class="review-label">
+                Your Performance
+            </span>
+
+        </div>
+
+
+        {% for answer in answers %}
+
+        <div class="answer-card {% if answer.is_correct %}correct{% endif %}">
+
+            <p class="answer-question">
+                Q{{ forloop.counter }}.
+                {{ answer.question.text }}
+            </p>
+
+
+            <p class="answer-detail">
+                Your answer:
+
+                {% if answer.selected_option %}
+
+                    <strong>
+                        {{ answer.selected_option }}.
+                        {{ answer.selected_text }}
+                    </strong>
+
+                {% else %}
+
+                    <strong>Not answered</strong>
+
+                {% endif %}
+            </p>
+
+
+            <p class="answer-detail">
+                Correct answer:
+
+                <strong>
+                    {{ answer.question.correct_option }}.
+                    {{ answer.correct_text }}
+                </strong>
+            </p>
+
+
+            {% if answer.is_correct %}
+
+                <span class="answer-status">
+                    ✓ Correct — +{{ answer.marks_awarded }}
+                    mark{{ answer.marks_awarded|pluralize }}
+                </span>
+
+            {% else %}
+
+                <span class="answer-status">
+                    ✕ Wrong — +0 marks
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- Back to Quiz List -->
+
+        <div class="result-actions">
+
+            <a
+                class="back-btn"
+                href="{% url 'quiz_list' %}"
+            >
+                ← Back to Online Quizzes
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

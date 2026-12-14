@@ -1,0 +1,2484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Submissions | StudentAssign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+    /* ================= GLOBAL ================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        width: 100%;
+        min-height: 100vh;
+        font-family: 'Inter', sans-serif;
+        background: #f4f6fb;
+        color: #1e293b;
+        overflow-x: hidden;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    button, input, select {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+
+    /* ================= HEADER ================= */
+
+    .navbar {
+        width: 100%;
+        height: 92px;
+        padding: 15px 5%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        background: #ffffff;
+        border: 1px solid #e9edf5;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+
+        box-shadow: 0 3px 15px rgba(31,41,75,.04);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .brand-logo {
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #5145ed, #8038ed);
+        border-radius: 19px;
+
+        box-shadow: 0 8px 20px rgba(91,65,235,.22);
+    }
+
+    .brand-logo svg {
+        width: 33px;
+        height: 33px;
+        color: white;
+    }
+
+    .brand-text h2 {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -.7px;
+        color: #42158f;
+    }
+
+    .brand-text h2 span {
+        color: #5545f5;
+    }
+
+    .brand-text p {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8992a8;
+        margin-top: 4px;
+    }
+
+
+    /* ================= LOGOUT BUTTON ================= */
+
+    .header-logout {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+
+        padding: 12px 21px;
+
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        border-radius: 12px;
+
+        color: #e11d48;
+        font-size: 14px;
+        font-weight: 700;
+
+        transition: all .25s ease;
+    }
+
+    .header-logout:hover {
+        background: #e11d48;
+        color: #ffffff;
+        border-color: #e11d48;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 17px rgba(225,29,72,.18);
+    }
+
+    .header-logout svg {
+        width: 18px;
+        height: 18px;
+    }
+
+
+    /* ================= MAIN LAYOUT ================= */
+
+    .container {
+        display: flex;
+        align-items: stretch;
+
+        width: 100%;
+        min-height: calc(100vh - 92px);
+
+        margin-top: 92px;
+    }
+
+
+    /* ================= SIDEBAR ================= */
+
+    .sidebar {
+        width: 285px;
+        min-width: 285px;
+        max-width: 285px;
+
+        height: calc(100vh - 92px);
+
+        padding: 28px 17px 20px;
+
+        background: #ffffff;
+        border-right: 1px solid #e7eaf1;
+
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+
+        position: fixed;
+        top: 92px;
+        left: 0;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        z-index: 500;
+
+        scrollbar-width: thin;
+        scrollbar-color: #c9cde0 transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #c9cde0;
+        border-radius: 10px;
+    }
+
+    .sidebar h3 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+
+        padding: 0 12px;
+        margin: 4px 0 20px;
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1px;
+
+        color: #64748b;
+        flex-shrink: 0;
+    }
+
+    .sidebar h3::before {
+        content: "";
+        width: 5px;
+        height: 21px;
+        background: #6554ed;
+        border-radius: 5px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        width: 100%;
+        flex-shrink: 0;
+    }
+
+    .sidebar ul li {
+        width: 100%;
+        min-height: 58px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        transition: all .25s ease;
+    }
+
+    .sidebar ul li a {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        width: 100%;
+        min-height: 58px;
+
+        padding: 10px 12px;
+
+        color: #26354b;
+        font-size: 14px;
+        font-weight: 650;
+
+        border-radius: 13px;
+        transition: all .25s ease;
+    }
+
+    .menu-icon {
+        width: 39px;
+        height: 39px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #f0f2f8;
+        border-radius: 11px;
+
+        color: #64748b;
+        font-size: 21px;
+
+        transition: .25s ease;
+    }
+
+    .sidebar ul li:hover {
+        background: #f0edff;
+        border-color: #ded8ff;
+        box-shadow: 0 5px 15px rgba(81,69,237,.10);
+        transform: translateX(3px);
+    }
+
+    .sidebar ul li:hover a,
+    .sidebar ul li.active a {
+        color: #5545ed;
+    }
+
+    .sidebar ul li:hover .menu-icon {
+        background: #e3deff;
+        color: #5545ed;
+    }
+
+    .sidebar ul li.active {
+        background: #efedff;
+        border-color: #ded8ff;
+        box-shadow: 0 5px 14px rgba(81,69,237,.09);
+    }
+
+    .sidebar ul li.active .menu-icon {
+        background: #6251ed;
+        color: #ffffff;
+    }
+
+    .sidebar-divider {
+        width: 100%;
+        height: 1px;
+        background: #e3e8f1;
+        margin: 23px 0;
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+        padding: 15px 12px;
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        background: #f7f6ff;
+        border: 1px solid #e7e3ff;
+        border-radius: 13px;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer-icon {
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #6251ed, #9060ee);
+        border-radius: 11px;
+
+        color: white;
+        font-size: 22px;
+    }
+
+    .sidebar-footer strong {
+        display: block;
+        font-size: 13px;
+        color: #263248;
+    }
+
+    .sidebar-footer span {
+        display: block;
+        font-size: 11px;
+        color: #8993a9;
+        margin-top: 4px;
+    }
+
+
+    /* ================= MAIN CONTENT ================= */
+
+    .main-content {
+        flex: 1;
+        min-width: 0;
+
+        margin-left: 285px;
+        padding: 38px 35px 40px;
+
+        background:
+            radial-gradient(circle at 95% 5%, rgba(112,91,255,.08), transparent 30%),
+            #f5f7fc;
+
+        min-height: calc(100vh - 92px);
+    }
+
+
+    /* ================= TOP BAR ================= */
+
+    .dashboard-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-date {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .dashboard-date strong {
+        font-size: 14px;
+        color: #334155;
+    }
+
+    .dashboard-date span {
+        font-size: 12px;
+        color: #8992a8;
+    }
+
+    .topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .utility-btn {
+        border: 1px solid #e1e5ef;
+        background: #ffffff;
+        color: #475569;
+
+        padding: 10px 14px;
+        border-radius: 10px;
+
+        font-size: 12px;
+        font-weight: 700;
+
+        transition: .2s ease;
+    }
+
+    .utility-btn:hover {
+        color: #5545ed;
+        border-color: #cfc7ff;
+        background: #f6f4ff;
+    }
+
+
+    /* ================= PAGE TITLE ================= */
+
+    .welcome-card {
+        background: #ffffff;
+        padding: 27px;
+
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+
+        box-shadow: 0 7px 22px rgba(31,41,75,.04);
+        margin-bottom: 25px;
+    }
+
+    .welcome-card h1 {
+        color: #6049ed;
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .welcome-card p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .welcome-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 17px;
+    }
+
+    .meta-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        padding: 8px 12px;
+
+        background: #f4f2ff;
+        border: 1px solid #e5e0ff;
+        border-radius: 9px;
+
+        color: #6049ed;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+
+    /* ================= STATISTICS ================= */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+
+        background: #ffffff;
+        padding: 22px;
+
+        border: 1px solid #e9edf5;
+        border-radius: 15px;
+
+        box-shadow: 0 7px 22px rgba(31,41,75,.04);
+        transition: .25s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        border-color: #d8d1ff;
+        box-shadow: 0 12px 25px rgba(81,69,237,.10);
+    }
+
+    .stat-card h3 {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .stat-card strong {
+        display: block;
+        color: #6049ed;
+        font-size: 29px;
+        font-weight: 800;
+    }
+
+    .stat-card small {
+        display: block;
+        color: #94a3b8;
+        font-size: 11px;
+        margin-top: 7px;
+    }
+
+
+    /* ================= TABLE SECTION ================= */
+
+    .section {
+        background: #ffffff;
+        padding: 26px;
+
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+
+        box-shadow: 0 7px 22px rgba(31,41,75,.04);
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+        color: #263248;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .section-heading p {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .table-tools {
+        display: grid;
+        grid-template-columns: minmax(180px, 1.5fr) repeat(2, minmax(140px, 1fr));
+        gap: 12px;
+        margin-bottom: 19px;
+    }
+
+    .tool-input,
+    .tool-select {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 13px;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+
+        outline: none;
+        background: #fbfcff;
+
+        color: #334155;
+        font-size: 12px;
+
+        transition: .2s ease;
+    }
+
+    .tool-input:focus,
+    .tool-select:focus {
+        border-color: #8171f1;
+        box-shadow: 0 0 0 3px rgba(99,81,237,.10);
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e7eaf1;
+        border-radius: 12px;
+    }
+
+    table {
+        width: 100%;
+        min-width: 1050px;
+        border-collapse: collapse;
+        background: #ffffff;
+    }
+
+    th {
+        padding: 15px 13px;
+        background: #f4f2ff;
+        color: #5141c9;
+
+        font-size: 11px;
+        font-weight: 800;
+        text-align: left;
+        white-space: nowrap;
+
+        border-bottom: 1px solid #e6e1ff;
+    }
+
+    td {
+        padding: 15px 13px;
+        color: #475569;
+
+        font-size: 12px;
+        line-height: 1.6;
+
+        border-bottom: 1px solid #edf0f5;
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: background .2s ease;
+    }
+
+    tbody tr:hover {
+        background: #faf9ff;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .student-name {
+        color: #263248;
+        font-weight: 700;
+    }
+
+    .assignment-name {
+        color: #5141c9;
+        font-weight: 700;
+    }
+
+    .view-btn,
+    .marks-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 8px 12px;
+        border-radius: 8px;
+
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+
+        transition: .2s ease;
+    }
+
+    .view-btn {
+        background: #198754;
+    }
+
+    .view-btn:hover {
+        background: #146c43;
+        transform: translateY(-2px);
+    }
+
+    .marks-btn {
+        background: #6551e8;
+    }
+
+    .marks-btn:hover {
+        background: #4935c9;
+        transform: translateY(-2px);
+    }
+
+    .marked {
+        display: inline-block;
+        padding: 6px 10px;
+        background: #dcfce7;
+        color: #15803d;
+        border-radius: 7px;
+        font-weight: 800;
+    }
+
+    .not-marked {
+        display: inline-block;
+        padding: 6px 10px;
+        background: #fff1f2;
+        color: #e11d48;
+        border-radius: 7px;
+        font-weight: 700;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-marked {
+        color: #15803d;
+        background: #dcfce7;
+    }
+
+    .status-pending {
+        color: #b45309;
+        background: #fef3c7;
+    }
+
+    .empty-message {
+        padding: 30px !important;
+        text-align: center;
+        color: #94a3b8;
+    }
+
+
+    /* ================= PAGINATION ================= */
+
+    .table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 19px;
+    }
+
+    .page-info {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .page-btn {
+        padding: 9px 13px;
+
+        border: 1px solid #e1e5ef;
+        border-radius: 8px;
+
+        background: #ffffff;
+        color: #5545ed;
+
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .page-btn:hover:not(:disabled) {
+        background: #f0edff;
+        border-color: #cfc7ff;
+    }
+
+    .page-btn:disabled {
+        opacity: .4;
+        cursor: not-allowed;
+    }
+
+    .page-number {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        min-width: 55px;
+        text-align: center;
+    }
+
+
+    /* ================= EXPORT BUTTONS ================= */
+
+    .report-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .report-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        padding: 10px 14px;
+
+        border: 1px solid #e1e5ef;
+        border-radius: 9px;
+
+        background: #ffffff;
+        color: #5545ed;
+
+        font-size: 11px;
+        font-weight: 800;
+
+        transition: .2s ease;
+    }
+
+    .report-btn:hover {
+        background: #f3f0ff;
+        border-color: #cfc7ff;
+    }
+
+
+    /* ================= NO RESULTS ================= */
+
+    .no-results {
+        display: none;
+        padding: 24px;
+        margin-top: 15px;
+
+        text-align: center;
+        color: #94a3b8;
+        font-size: 13px;
+
+        background: #f8f9fd;
+        border: 1px dashed #dce1eb;
+        border-radius: 10px;
+    }
+
+
+    /* ================= TOAST ================= */
+
+    .toast {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+
+        padding: 14px 20px;
+
+        background: #1e293b;
+        color: white;
+
+        border-radius: 11px;
+        box-shadow: 0 10px 30px rgba(15,23,42,.20);
+
+        font-size: 13px;
+        font-weight: 600;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+
+        transition: all .3s ease;
+        z-index: 6000;
+    }
+
+    .toast.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+
+    /* ================= SCROLL TOP ================= */
+
+    .scroll-top {
+        position: fixed;
+        right: 24px;
+        bottom: 85px;
+
+        width: 43px;
+        height: 43px;
+
+        border: none;
+        border-radius: 12px;
+
+        background: #6049ed;
+        color: white;
+
+        font-size: 21px;
+        box-shadow: 0 6px 18px rgba(96,73,237,.25);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+
+        transition: .25s ease;
+        z-index: 900;
+    }
+
+    .scroll-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+        background: #4933d3;
+    }
+
+
+    /* ================= LOGOUT MODAL ================= */
+
+    .logout-overlay {
+        position: fixed;
+        inset: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        background: rgba(15,23,42,.58);
+        backdrop-filter: blur(5px);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: .25s ease;
+        z-index: 5000;
+    }
+
+    .logout-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .logout-modal {
+        width: 100%;
+        max-width: 420px;
+
+        padding: 32px 28px;
+
+        background: #ffffff;
+        border-radius: 20px;
+
+        text-align: center;
+
+        box-shadow: 0 25px 70px rgba(15,23,42,.25);
+
+        transform: translateY(20px) scale(.97);
+        transition: .25s ease;
+    }
+
+    .logout-overlay.show .logout-modal {
+        transform: translateY(0) scale(1);
+    }
+
+    .logout-modal-icon {
+        width: 67px;
+        height: 67px;
+
+        margin: 0 auto 19px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #fff1f2;
+        border-radius: 20px;
+
+        color: #e11d48;
+        font-size: 30px;
+    }
+
+    .logout-modal h2 {
+        color: #1e293b;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .logout-modal p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .logout-modal-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    .modal-btn {
+        flex: 1;
+        padding: 13px 12px;
+
+        border: none;
+        border-radius: 10px;
+
+        font-size: 13px;
+        font-weight: 800;
+
+        transition: .2s ease;
+    }
+
+    .cancel-btn {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .cancel-btn:hover {
+        background: #e2e8f0;
+    }
+
+    .confirm-logout-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #e11d48;
+        color: white;
+    }
+
+    .confirm-logout-btn:hover {
+        background: #be123c;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(225,29,72,.20);
+    }
+
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 1100px) {
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            max-width: 250px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 22px 35px;
+        }
+
+        .table-tools {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .table-tools input {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 750px) {
+        .sidebar {
+            width: 225px;
+            min-width: 225px;
+            max-width: 225px;
+            padding: 23px 12px;
+        }
+
+        .sidebar ul li a {
+            font-size: 12px;
+        }
+
+        .main-content {
+            margin-left: 225px;
+            padding: 25px 17px 30px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .welcome-card h1 {
+            font-size: 22px;
+        }
+
+        .section {
+            padding: 20px 15px;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .navbar {
+            height: 76px;
+            padding: 10px 14px;
+        }
+
+        .brand {
+            gap: 9px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+        }
+
+        .brand-logo svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-text h2 {
+            font-size: 16px;
+        }
+
+        .brand-text p {
+            font-size: 9px;
+        }
+
+        .header-logout {
+            padding: 10px 12px;
+            gap: 5px;
+            font-size: 11px;
+            border-radius: 9px;
+        }
+
+        .header-logout svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .container {
+            margin-top: 76px;
+            flex-direction: column;
+        }
+
+        .sidebar {
+            position: relative;
+            top: auto;
+            left: auto;
+
+            width: 100%;
+            min-width: 100%;
+            max-width: 100%;
+
+            height: auto;
+            max-height: 290px;
+
+            padding: 19px 13px;
+
+            border-right: none;
+            border-bottom: 1px solid #e7eaf1;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .sidebar ul li {
+            min-height: 49px;
+        }
+
+        .sidebar ul li a {
+            min-height: 49px;
+            padding: 6px;
+            gap: 7px;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 17px;
+            border-radius: 9px;
+        }
+
+        .sidebar h3 {
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar-divider {
+            margin: 16px 0;
+        }
+
+        .sidebar-footer {
+            display: none;
+        }
+
+        .main-content {
+            width: 100%;
+            margin-left: 0;
+            min-height: calc(100vh - 76px);
+            padding: 23px 13px 30px;
+        }
+
+        .dashboard-topbar {
+            align-items: flex-start;
+        }
+
+        .topbar-actions {
+            width: 100%;
+        }
+
+        .utility-btn {
+            flex: 1;
+        }
+
+        .welcome-card {
+            padding: 20px 16px;
+        }
+
+        .welcome-card h1 {
+            font-size: 20px;
+        }
+
+        .stats-grid {
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 19px;
+        }
+
+        .table-tools {
+            grid-template-columns: 1fr;
+        }
+
+        .table-tools input {
+            grid-column: auto;
+        }
+
+        .report-actions {
+            width: 100%;
+        }
+
+        .report-btn {
+            flex: 1;
+        }
+
+        .table-footer {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .logout-modal {
+            padding: 27px 19px;
+        }
+
+        .logout-modal h2 {
+            font-size: 19px;
+        }
+
+        .toast {
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 350px) {
+        .brand-text h2 {
+            font-size: 13px;
+        }
+
+        .brand-logo {
+            width: 37px;
+            height: 37px;
+        }
+
+        .header-logout {
+            padding: 8px;
+            font-size: 10px;
+        }
+
+        .sidebar ul li a {
+            font-size: 10px;
+        }
+
+        .logout-modal-actions {
+            flex-direction: column;
+        }
+    }
+
+
+    /* ================= PRINT ================= */
+
+    @media print {
+        body {
+            background: #ffffff;
+        }
+
+        .navbar,
+        .sidebar,
+        .dashboard-topbar,
+        .table-tools,
+        .report-actions,
+        .table-footer,
+        .scroll-top,
+        .logout-overlay,
+        .toast,
+        .marks-btn,
+        .view-btn {
+            display: none !important;
+        }
+
+        .container {
+            margin-top: 0;
+        }
+
+        .main-content {
+            margin: 0;
+            padding: 15px;
+            background: #ffffff;
+        }
+
+        .welcome-card,
+        .section,
+        .stat-card {
+            box-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        .table-wrapper {
+            overflow: visible;
+        }
+
+        table {
+            min-width: 100%;
+        }
+
+        th, td {
+            color: #000000;
+            font-size: 9px;
+            padding: 7px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+    }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+
+    <a href="{% url 'teacher_dashboard' %}" class="brand">
+
+        <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M2 9L12 4L22 9L12 14L2 9Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"/>
+
+                <path d="M6 11V16C9.5 19 14.5 19 18 16V11"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <path d="M22 9V15"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="brand-text">
+            <h2>Student<span>Assign</span></h2>
+            <p>Academic Portal</p>
+        </div>
+
+    </a>
+
+
+    <div class="header-actions">
+
+        <button type="button"
+                class="header-logout"
+                id="openLogoutModal"
+                aria-label="Open logout confirmation">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+
+            </svg>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= MAIN LAYOUT ================= -->
+
+<div class="container">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <h3>TEACHER MENU</h3>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'teacher_dashboard' %}">
+                    <span class="menu-icon">▦</span>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'create_assignment' %}">
+                    <span class="menu-icon">＋</span>
+                    Create Assignment
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_assignments' %}">
+                    <span class="menu-icon">▤</span>
+                    My Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'create_quiz' %}">
+                    <span class="menu-icon">▧</span>
+                    Create Online Quiz
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_quizzes' %}">
+                    <span class="menu-icon">▥</span>
+                    My Quizzes & Results
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="{% url 'teacher_submissions' %}">
+                    <span class="menu-icon">☑</span>
+                    Submitted Assignments
+                </a>
+            </li>
+
+        </ul>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <h3>ACCOUNT</h3>
+
+        <ul>
+            <li>
+                <a href="{% url 'teacher_profile' %}">
+                    <span class="menu-icon">♙</span>
+                    Profile
+                </a>
+            </li>
+        </ul>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-icon">✦</div>
+
+            <div>
+                <strong>StudentAssign</strong>
+                <span>Academic Portal</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <div class="dashboard-topbar">
+
+            <div class="dashboard-date">
+                <strong id="currentDate">Loading date...</strong>
+                <span id="currentTime">Loading time...</span>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button type="button"
+                        class="utility-btn"
+                        id="printSubmissions">
+                    🖨 Print Report
+                </button>
+
+                <button type="button"
+                        class="utility-btn"
+                        id="refreshPage">
+                    ↻ Refresh Page
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="welcome-card">
+
+            <h1>Student Submissions 📚</h1>
+
+            <p>
+                Manage student assignment submissions, review uploaded files,
+                check marks and provide feedback from one place.
+            </p>
+
+            <div class="welcome-meta">
+
+                <span class="meta-chip">
+                    ✦ Teacher Workspace
+                </span>
+
+                <span class="meta-chip">
+                    ✓ Submission Management
+                </span>
+
+                <span class="meta-chip">
+                    ◷ Live Clock
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Submissions</h3>
+                <strong id="totalCount">0</strong>
+                <small>All received submissions</small>
+            </div>
+
+            <div class="stat-card">
+                <h3>Marked Submissions</h3>
+                <strong id="markedCount">0</strong>
+                <small>Submissions with marks</small>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Evaluation</h3>
+                <strong id="pendingCount">0</strong>
+                <small>Waiting for marks</small>
+            </div>
+
+        </div>
+
+
+
+        <!-- SUBMISSION TABLE -->
+
+        <div class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>All Student Submissions</h2>
+                    <p>Search, filter and manage submitted assignments.</p>
+                </div>
+
+                <div class="report-actions">
+
+                    <button type="button"
+                            class="report-btn"
+                            id="exportCSV">
+                        ⇩ Export CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="table-tools">
+
+                <input
+                    type="search"
+                    id="submissionSearch"
+                    class="tool-input"
+                    placeholder="Search student, assignment or comment..."
+                    aria-label="Search submissions">
+
+                <select id="statusFilter" class="tool-select">
+                    <option value="all">All Marking Status</option>
+                    <option value="marked">Marked</option>
+                    <option value="pending">Not Marked</option>
+                </select>
+
+                <select id="sortSubmissions" class="tool-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="student">Student Name A-Z</option>
+                    <option value="assignment">Assignment A-Z</option>
+                </select>
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table id="submissionTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Assignment</th>
+                            <th>Submitted At</th>
+                            <th>File</th>
+                            <th>Comment</th>
+                            <th>Marks</th>
+                            <th>Feedback</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="submissionTableBody">
+
+                        {% for submission in submissions %}
+
+                        <tr class="submission-row"
+                            data-date="{{ submission.submitted_at|date:'Y-m-d H:i:s' }}">
+
+                            <td class="student-name">
+                                {{ submission.student.username }}
+                            </td>
+
+
+                            <td class="assignment-name">
+                                {{ submission.assignment.title }}
+                            </td>
+
+
+                            <td>
+                                {{ submission.submitted_at|date:"d M Y, h:i A" }}
+                            </td>
+
+
+                            <td>
+
+                                {% if submission.submission_file %}
+
+                                    <a
+                                        href="{{ submission.submission_file.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="view-btn">
+
+                                        View File
+
+                                    </a>
+
+                                {% else %}
+
+                                    No File
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if submission.comment %}
+                                    {{ submission.comment }}
+                                {% else %}
+                                    No Comment
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if submission.marks != None %}
+
+                                    <span class="marked">
+                                        {{ submission.marks }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="not-marked">
+                                        Not Marked
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if submission.feedback %}
+                                    {{ submission.feedback }}
+                                {% else %}
+                                    No Feedback
+                                {% endif %}
+
+                            </td>
+
+
+                            <td class="status-cell"></td>
+
+
+                            <td>
+
+                                <a href="{% url 'give_marks' submission.id %}"
+                                   class="marks-btn">
+
+                                    Give Marks
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="9" class="empty-message">
+                                No Student Submission Found
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- FILTER EMPTY MESSAGE -->
+
+            <div class="no-results" id="noResults">
+                No matching submissions found. Try another search or filter.
+            </div>
+
+
+
+            <!-- PAGINATION -->
+
+            <div class="table-footer">
+
+                <div class="page-info" id="pageInfo">
+                    Showing 0 submissions
+                </div>
+
+                <div class="pagination">
+
+                    <button type="button"
+                            class="page-btn"
+                            id="previousPage">
+                        ← Previous
+                    </button>
+
+                    <span class="page-number" id="pageNumber">
+                        0 / 0
+                    </span>
+
+                    <button type="button"
+                            class="page-btn"
+                            id="nextPage">
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= LOGOUT CONFIRMATION POPUP ================= -->
+
+<div class="logout-overlay"
+     id="logoutOverlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="logoutTitle"
+     aria-describedby="logoutDescription">
+
+    <div class="logout-modal">
+
+        <div class="logout-modal-icon">
+            ⇥
+        </div>
+
+        <h2 id="logoutTitle">
+            Confirm Logout
+        </h2>
+
+        <p id="logoutDescription">
+            Are you sure you want to logout from your Teacher Dashboard?
+            You will need to login again to access your account.
+        </p>
+
+        <div class="logout-modal-actions">
+
+            <button type="button"
+                    class="modal-btn cancel-btn"
+                    id="cancelLogout">
+                No, Stay
+            </button>
+
+            <a href="{% url 'logout' %}"
+               class="modal-btn confirm-logout-btn"
+               id="confirmLogout">
+                Yes, Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+<!-- SCROLL TO TOP -->
+
+<button type="button"
+        class="scroll-top"
+        id="scrollTop"
+        aria-label="Scroll to top">
+    ↑
+</button>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* ================= LOGOUT MODAL ================= */
+
+    const logoutOverlay = document.getElementById("logoutOverlay");
+    const openLogoutModal = document.getElementById("openLogoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
+    const confirmLogout = document.getElementById("confirmLogout");
+
+    let previousFocus = null;
+
+
+    function showLogoutModal() {
+
+        previousFocus = document.activeElement;
+
+        logoutOverlay.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+        cancelLogout.focus();
+
+    }
+
+
+    function hideLogoutModal() {
+
+        logoutOverlay.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+
+    }
+
+
+    openLogoutModal.addEventListener("click", showLogoutModal);
+
+    cancelLogout.addEventListener("click", hideLogoutModal);
+
+
+    logoutOverlay.addEventListener("click", function (event) {
+
+        if (event.target === logoutOverlay) {
+            hideLogoutModal();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            logoutOverlay.classList.contains("show")
+        ) {
+            hideLogoutModal();
+        }
+
+    });
+
+
+    confirmLogout.addEventListener("click", function () {
+
+        confirmLogout.style.opacity = ".7";
+        confirmLogout.textContent = "Logging out...";
+
+    });
+
+
+
+    /* ================= TOAST ================= */
+
+    const toast = document.getElementById("toast");
+
+    let toastTimeout;
+
+
+    function showToast(message) {
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 2500);
+
+    }
+
+
+
+    /* ================= LIVE DATE AND TIME ================= */
+
+    const currentDate = document.getElementById("currentDate");
+    const currentTime = document.getElementById("currentTime");
+
+
+    function updateDateTime() {
+
+        const now = new Date();
+
+        currentDate.textContent = now.toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        currentTime.textContent = now.toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
+    }
+
+
+    updateDateTime();
+
+    setInterval(updateDateTime, 1000);
+
+
+
+    /* ================= SUBMISSION TABLE ================= */
+
+    const tableBody = document.getElementById("submissionTableBody");
+
+    const allRows = Array.from(
+        tableBody.querySelectorAll(".submission-row")
+    );
+
+    const searchInput = document.getElementById("submissionSearch");
+
+    const statusFilter = document.getElementById("statusFilter");
+
+    const sortSelect = document.getElementById("sortSubmissions");
+
+    const noResults = document.getElementById("noResults");
+
+    const previousButton = document.getElementById("previousPage");
+
+    const nextButton = document.getElementById("nextPage");
+
+    const pageInfo = document.getElementById("pageInfo");
+
+    const pageNumber = document.getElementById("pageNumber");
+
+
+    let currentPage = 1;
+
+    const pageSize = 10;
+
+    let filteredRows = [...allRows];
+
+
+
+    /* ================= SUMMARY STATISTICS ================= */
+
+    let markedTotal = 0;
+
+    allRows.forEach(function (row) {
+
+        const marksText = row.cells[5].textContent.trim();
+
+        const isMarked = marksText !== "" &&
+                         !marksText.toLowerCase().includes("not marked");
+
+        const statusCell = row.querySelector(".status-cell");
+
+        if (isMarked) {
+
+            markedTotal++;
+
+            statusCell.innerHTML =
+                '<span class="status-badge status-marked">Marked</span>';
+
+        } else {
+
+            statusCell.innerHTML =
+                '<span class="status-badge status-pending">Pending</span>';
+
+        }
+
+    });
+
+
+    document.getElementById("totalCount").textContent = allRows.length;
+
+    document.getElementById("markedCount").textContent = markedTotal;
+
+    document.getElementById("pendingCount").textContent =
+        allRows.length - markedTotal;
+
+
+
+    /* ================= FILTER AND SORT ================= */
+
+    function updateSubmissions() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+
+        const selectedStatus = statusFilter.value;
+
+        const sortValue = sortSelect.value;
+
+
+        filteredRows = allRows.filter(function (row) {
+
+            const rowText = row.textContent.toLowerCase();
+
+            const matchesSearch = rowText.includes(searchText);
+
+            const marksText = row.cells[5].textContent.trim();
+
+            const isMarked = marksText !== "" &&
+                             !marksText.toLowerCase().includes("not marked");
+
+            let matchesStatus = true;
+
+            if (selectedStatus === "marked") {
+                matchesStatus = isMarked;
+            }
+
+            if (selectedStatus === "pending") {
+                matchesStatus = !isMarked;
+            }
+
+            return matchesSearch && matchesStatus;
+
+        });
+
+
+
+        /* SORTING */
+
+        filteredRows.sort(function (a, b) {
+
+            const studentA = a.cells[0].textContent.trim().toLowerCase();
+            const studentB = b.cells[0].textContent.trim().toLowerCase();
+
+            const assignmentA = a.cells[1].textContent.trim().toLowerCase();
+            const assignmentB = b.cells[1].textContent.trim().toLowerCase();
+
+            const dateA = new Date(a.dataset.date.replace(" ", "T"));
+            const dateB = new Date(b.dataset.date.replace(" ", "T"));
+
+
+            if (sortValue === "newest") {
+                return dateB - dateA;
+            }
+
+            if (sortValue === "oldest") {
+                return dateA - dateB;
+            }
+
+            if (sortValue === "student") {
+                return studentA.localeCompare(studentB);
+            }
+
+            if (sortValue === "assignment") {
+                return assignmentA.localeCompare(assignmentB);
+            }
+
+            return 0;
+
+        });
+
+
+        currentPage = 1;
+
+        renderTable();
+
+    }
+
+
+
+    /* ================= PAGINATION ================= */
+
+    function renderTable() {
+
+        const totalRows = filteredRows.length;
+
+        const totalPages = Math.ceil(totalRows / pageSize);
+
+        const startIndex = (currentPage - 1) * pageSize;
+
+        const endIndex = startIndex + pageSize;
+
+        const visibleRows = filteredRows.slice(startIndex, endIndex);
+
+
+        allRows.forEach(function (row) {
+            row.style.display = "none";
+        });
+
+
+        visibleRows.forEach(function (row) {
+
+            row.style.display = "";
+
+            tableBody.appendChild(row);
+
+        });
+
+
+        noResults.style.display =
+            totalRows === 0 && allRows.length > 0 ? "block" : "none";
+
+
+        if (totalRows === 0) {
+
+            pageInfo.textContent = "Showing 0 submissions";
+
+            pageNumber.textContent = "0 / 0";
+
+        } else {
+
+            pageInfo.textContent =
+                "Showing " + (startIndex + 1) +
+                " - " + Math.min(endIndex, totalRows) +
+                " of " + totalRows + " submissions";
+
+            pageNumber.textContent =
+                currentPage + " / " + totalPages;
+
+        }
+
+
+        previousButton.disabled = currentPage <= 1;
+
+        nextButton.disabled =
+            currentPage >= totalPages || totalPages === 0;
+
+    }
+
+
+
+    /* ================= SEARCH AND FILTER EVENTS ================= */
+
+    searchInput.addEventListener("input", updateSubmissions);
+
+    statusFilter.addEventListener("change", updateSubmissions);
+
+    sortSelect.addEventListener("change", updateSubmissions);
+
+
+    previousButton.addEventListener("click", function () {
+
+        if (currentPage > 1) {
+
+            currentPage--;
+
+            renderTable();
+
+        }
+
+    });
+
+
+    nextButton.addEventListener("click", function () {
+
+        const totalPages = Math.ceil(filteredRows.length / pageSize);
+
+        if (currentPage < totalPages) {
+
+            currentPage++;
+
+            renderTable();
+
+        }
+
+    });
+
+
+
+    /* ================= INITIAL TABLE RENDER ================= */
+
+    if (allRows.length > 0) {
+
+        updateSubmissions();
+
+    } else {
+
+        pageInfo.textContent = "No submissions available";
+
+        pageNumber.textContent = "0 / 0";
+
+        previousButton.disabled = true;
+
+        nextButton.disabled = true;
+
+    }
+
+
+
+    /* ================= CSV EXPORT ================= */
+
+    document.getElementById("exportCSV")
+        .addEventListener("click", function () {
+
+            if (filteredRows.length === 0) {
+
+                showToast("No submissions available to export.");
+
+                return;
+
+            }
+
+
+            const csvRows = [];
+
+            csvRows.push([
+                "Student",
+                "Assignment",
+                "Submitted At",
+                "File",
+                "Comment",
+                "Marks",
+                "Feedback",
+                "Status"
+            ]);
+
+
+            filteredRows.forEach(function (row) {
+
+                const statusText = row.querySelector(".status-cell").textContent.trim();
+
+                const values = [
+                    row.cells[0].textContent.trim(),
+                    row.cells[1].textContent.trim(),
+                    row.cells[2].textContent.trim(),
+                    row.cells[3].textContent.trim(),
+                    row.cells[4].textContent.trim(),
+                    row.cells[5].textContent.trim(),
+                    row.cells[6].textContent.trim(),
+                    statusText
+                ];
+
+                csvRows.push(values);
+
+            });
+
+
+            const csvContent = csvRows.map(function (row) {
+
+                return row.map(function (value) {
+
+                    return '"' + String(value).replace(/"/g, '""') + '"';
+
+                }).join(",");
+
+            }).join("\n");
+
+
+            const blob = new Blob(
+                ["\uFEFF" + csvContent],
+                { type: "text/csv;charset=utf-8;" }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const downloadLink = document.createElement("a");
+
+            downloadLink.href = url;
+
+            downloadLink.download = "student_submissions.csv";
+
+            document.body.appendChild(downloadLink);
+
+            downloadLink.click();
+
+            document.body.removeChild(downloadLink);
+
+            URL.revokeObjectURL(url);
+
+            showToast("CSV report downloaded successfully!");
+
+        });
+
+
+
+    /* ================= PRINT REPORT ================= */
+
+    document.getElementById("printSubmissions")
+        .addEventListener("click", function () {
+
+            window.print();
+
+        });
+
+
+
+    /* ================= REFRESH PAGE ================= */
+
+    document.getElementById("refreshPage")
+        .addEventListener("click", function () {
+
+            window.location.reload();
+
+        });
+
+
+
+    /* ================= SCROLL TO TOP ================= */
+
+    const scrollTopButton = document.getElementById("scrollTop");
+
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 300) {
+
+            scrollTopButton.classList.add("show");
+
+        } else {
+
+            scrollTopButton.classList.remove("show");
+
+        }
+
+    });
+
+
+    scrollTopButton.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+
+    /* ================= KEYBOARD SHORTCUT ================= */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            (event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === "k"
+        ) {
+
+            event.preventDefault();
+
+            searchInput.focus();
+
+        }
+
+    });
+
+
+});
+
+</script>
+
+
+</body>
+</html>

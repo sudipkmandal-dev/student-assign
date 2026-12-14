@@ -1,0 +1,14 @@
+{% extends "quiz_base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<div class="wrap">
+<div class="hero"><span class="badge">{{ quiz.subject }}</span><h1>{{ quiz.title }} — Student Results</h1><p class="muted">{{ quiz.questions.count }} questions · {{ quiz.total_marks }} total marks</p></div>
+<div class="card table-wrap">
+<table><thead><tr><th>Student</th><th>Email</th><th>Score</th><th>Percentage</th><th>Submitted</th></tr></thead>
+<tbody>
+{% for attempt in attempts %}
+<tr><td>{{ attempt.student.get_full_name|default:attempt.student.username }}</td><td>{{ attempt.student.email }}</td><td><strong>{{ attempt.score }} / {{ attempt.total_marks }}</strong></td><td>{{ attempt.percentage }}%</td><td>{{ attempt.submitted_at }}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No student has submitted this quiz yet.</td></tr>{% endfor %}
+</tbody></table>
+</div></div>
+{% endblock %}

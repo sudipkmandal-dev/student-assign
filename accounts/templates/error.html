@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warning Alert | StudentAssign</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= GLOBAL ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #7f0000;
+            overflow-x: hidden;
+        }
+
+        /* ================= WARNING PAGE ================= */
+        .warning-page {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #5c0000 0%, #8b0000 30%, #b30000 60%, #dc0000 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ================= ANIMATED BACKGROUND ELEMENTS ================= */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+            animation: floatOrb 12s infinite ease-in-out;
+        }
+
+        .bg-orb:nth-child(1) {
+            width: 350px;
+            height: 350px;
+            top: -120px;
+            left: -120px;
+            animation-delay: 0s;
+        }
+
+        .bg-orb:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            bottom: -80px;
+            right: -80px;
+            animation-delay: -3s;
+        }
+
+        .bg-orb:nth-child(3) {
+            width: 180px;
+            height: 180px;
+            top: 40%;
+            right: 10%;
+            animation-delay: -6s;
+        }
+
+        .bg-orb:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            bottom: 25%;
+            left: 8%;
+            animation-delay: -9s;
+        }
+
+        .bg-orb:nth-child(5) {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            right: 30%;
+            animation-delay: -4.5s;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(25px, -25px) scale(1.05);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        /* ================= WARNING CONTENT (GLASSMORPHISM) ================= */
+        .warning-content {
+            width: 100%;
+            max-width: 750px;
+            padding: 50px 35px;
+            background: rgba(80, 0, 0, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Top decorative glow line */
+        .warning-content::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            border-radius: 10px;
+        }
+
+        /* ================= WARNING ICON ================= */
+        .warning-icon-wrapper {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            position: relative;
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+
+        .warning-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            animation: pulseRing 2.5s infinite ease-out;
+        }
+
+        .warning-icon-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -24px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            animation: pulseRing 2.5s infinite ease-out 0.6s;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 255, 255, 0.1), 0 0 60px rgba(220, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 255, 255, 0.2), 0 0 100px rgba(220, 0, 0, 0.5);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.35);
+                opacity: 0;
+            }
+        }
+
+        .warning-icon-svg {
+            width: 70px;
+            height: 70px;
+            color: #ffffff;
+            animation: iconShake 3s infinite ease-in-out;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes iconShake {
+            0%, 100% { transform: rotate(0deg); }
+            5% { transform: rotate(-8deg); }
+            10% { transform: rotate(8deg); }
+            15% { transform: rotate(-8deg); }
+            20% { transform: rotate(8deg); }
+            25% { transform: rotate(0deg); }
+        }
+
+        /* ================= WARNING TITLE ================= */
+        .warning-title {
+            font-size: clamp(32px, 6vw, 58px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(180deg, #ffffff 0%, #ffcccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ================= WARNING LINE (Decorative) ================= */
+        .warning-line {
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+            margin: 0 auto 28px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .warning-line::before,
+        .warning-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .warning-line::before { left: -8px; }
+        .warning-line::after { right: -8px; }
+
+        /* ================= WARNING TEXT ================= */
+        .warning-text {
+            font-size: clamp(15px, 2.5vw, 18px);
+            line-height: 1.9;
+            color: #ffeaea;
+            max-width: 580px;
+            margin: 0 auto 30px;
+            font-weight: 400;
+        }
+
+        .warning-text strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* ================= WARNING LABEL ================= */
+        .warning-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 14px 28px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            background: rgba(255, 255, 255, 0.05);
+            animation: blink 1.8s infinite;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .warning-label svg {
+            width: 16px;
+            height: 16px;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ================= FOOTER ================= */
+        .warning-footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .warning-content {
+                padding: 45px 25px;
+                border-radius: 20px;
+            }
+
+            .warning-icon-wrapper {
+                width: 110px;
+                height: 110px;
+                margin-bottom: 25px;
+            }
+
+            .warning-icon-svg {
+                width: 58px;
+                height: 58px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .warning-page {
+                padding: 15px;
+            }
+
+            .warning-content {
+                padding: 35px 20px;
+                border-radius: 18px;
+            }
+
+            .warning-icon-wrapper {
+                width: 90px;
+                height: 90px;
+                margin-bottom: 20px;
+            }
+
+            .warning-icon-svg {
+                width: 48px;
+                height: 48px;
+            }
+
+            .warning-title {
+                letter-spacing: 1px;
+                margin-bottom: 16px;
+            }
+
+            .warning-line {
+                width: 90px;
+                margin-bottom: 22px;
+            }
+
+            .warning-text {
+                margin-bottom: 22px;
+            }
+
+            .warning-label {
+                padding: 11px 22px;
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .warning-footer {
+                margin-top: 28px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .warning-content {
+                padding: 30px 16px;
+            }
+
+            .warning-icon-wrapper {
+                width: 75px;
+                height: 75px;
+            }
+
+            .warning-icon-svg {
+                width: 40px;
+                height: 40px;
+            }
+
+            .warning-label {
+                padding: 9px 18px;
+                font-size: 9px;
+            }
+        }
+
+        /* ================= REDUCED MOTION ================= */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="warning-page">
+
+        <!-- Animated Background Orbs -->
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+
+        <!-- Warning Content -->
+        <div class="warning-content">
+
+            <!-- Warning Icon -->
+            <div class="warning-icon-wrapper">
+                <svg class="warning-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+
+            <!-- Warning Title -->
+            <h1 class="warning-title">WARNING!</h1>
+
+            <!-- Decorative Line -->
+            <div class="warning-line"></div>
+
+            <!-- Warning Text -->
+            <p class="warning-text">
+                Attention! Something <strong>important</strong> needs your attention.
+                Please read this warning <strong>carefully</strong> before proceeding.
+                Do not ignore this message.
+            </p>
+
+            <!-- Warning Label -->
+            <div class="warning-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Important Notice
+            </div>
+
+            <!-- Footer -->
+            <div class="warning-footer">
+                Proceed with caution
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

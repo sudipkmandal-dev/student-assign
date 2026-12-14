@@ -1,0 +1,20 @@
+{% extends "quiz_base.html" %}
+{% block title %}My Quizzes{% endblock %}
+{% block content %}
+<div class="wrap">
+<div class="hero"><h1>📚 My Online Quizzes</h1><p class="muted">Manage quizzes created by you and view student scores.</p></div>
+<div class="grid">
+{% for quiz in quizzes %}
+<div class="quiz-card">
+<span class="badge">{{ quiz.subject }}</span>
+<h3>{{ quiz.title }}</h3>
+<p class="muted">{{ quiz.description|default:"No description provided." }}</p>
+<p><strong>{{ quiz.questions.count }}</strong> questions · <strong>{{ quiz.total_marks }}</strong> total marks</p>
+<div class="actions">
+<a class="btn" href="{% url 'teacher_quiz_results' quiz.id %}">View Results</a>
+<a class="btn btn-danger" href="{% url 'delete_quiz' quiz.id %}">Delete</a>
+</div>
+</div>
+{% empty %}<div class="card empty">You have not created any quiz yet.</div>{% endfor %}
+</div></div>
+{% endblock %}

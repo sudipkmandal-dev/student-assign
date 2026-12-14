@@ -1,0 +1,421 @@
+
+{% extends "quiz_base.html" %}
+
+{% block title %}{{ quiz.title }}{% endblock %}
+
+{% block content %}
+
+<style>
+    .quiz-page,
+    .quiz-page * {
+        box-sizing: border-box;
+    }
+
+    .quiz-page {
+        width: 100%;
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 30px 24px 50px;
+        color: #1e293b;
+    }
+
+    .quiz-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 35px;
+        margin-bottom: 28px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed, #9333ea);
+        color: #ffffff;
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.20);
+    }
+
+    .quiz-hero::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        right: -65px;
+        top: -90px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.10);
+    }
+
+    .quiz-badge {
+        display: inline-block;
+        padding: 7px 15px;
+        margin-bottom: 15px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+    }
+
+    .quiz-hero h1 {
+        margin: 0 0 12px;
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .quiz-hero p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .quiz-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 23px;
+    }
+
+    .quiz-stat {
+        padding: 10px 17px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.13);
+        font-size: 14px;
+    }
+
+    .quiz-stat strong {
+        font-size: 17px;
+    }
+
+    .question-card {
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 1px solid #e8eaf3;
+        border-radius: 17px;
+        background: #ffffff;
+        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.045);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-card:focus-within {
+        border-color: #a5b4fc;
+        box-shadow: 0 7px 22px rgba(79, 70, 229, 0.09);
+    }
+
+    .question-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .question-heading h3 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 17px;
+        font-weight: 750;
+        line-height: 1.7;
+    }
+
+    .question-number {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        margin-right: 8px;
+        border-radius: 10px;
+        background: #eef2ff;
+        color: #4f46e5;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .marks-badge {
+        flex-shrink: 0;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f3e8ff;
+        color: #7e22ce;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        margin-top: 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 11px;
+        background: #ffffff;
+        color: #475569;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .option:hover {
+        border-color: #a5b4fc;
+        background: #f8faff;
+    }
+
+    .option:has(input:checked) {
+        border-color: #6366f1;
+        background: #eef2ff;
+        color: #3730a3;
+    }
+
+    .option input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        flex-shrink: 0;
+        accent-color: #4f46e5;
+        cursor: pointer;
+    }
+
+    .option strong {
+        color: #4f46e5;
+    }
+
+    .quiz-submit-card {
+        display: flex;
+        justify-content: flex-end;
+        padding: 22px;
+        border: 1px solid #e8eaf3;
+        border-radius: 17px;
+        background: #ffffff;
+    }
+
+    .quiz-submit-btn {
+        padding: 14px 25px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 750;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgba(79, 70, 229, 0.22);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .quiz-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 20px rgba(79, 70, 229, 0.30);
+    }
+
+    @media (max-width: 768px) {
+        .quiz-page {
+            padding: 22px 15px 35px;
+        }
+
+        .quiz-hero {
+            padding: 25px 22px;
+            border-radius: 17px;
+        }
+
+        .quiz-hero h1 {
+            font-size: 24px;
+        }
+
+        .question-card {
+            padding: 20px 16px;
+        }
+
+        .question-heading {
+            flex-wrap: wrap;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .quiz-page {
+            padding: 16px 12px 28px;
+        }
+
+        .quiz-hero {
+            padding: 22px 18px;
+        }
+
+        .quiz-hero h1 {
+            font-size: 21px;
+        }
+
+        .quiz-hero p {
+            font-size: 13px;
+        }
+
+        .quiz-stats {
+            gap: 8px;
+        }
+
+        .quiz-stat {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .question-heading h3 {
+            font-size: 15px;
+        }
+
+        .option {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .quiz-submit-card {
+            padding: 15px;
+        }
+
+        .quiz-submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="quiz-page">
+
+    <!-- Quiz Header -->
+
+    <div class="quiz-hero">
+
+        <span class="quiz-badge">
+            {{ quiz.subject }}
+        </span>
+
+        <h1>{{ quiz.title }}</h1>
+
+        <p>{{ quiz.description }}</p>
+
+        <div class="quiz-stats">
+
+            <div class="quiz-stat">
+                <strong>{{ quiz.questions.count }}</strong>
+                Questions
+            </div>
+
+            <div class="quiz-stat">
+                <strong>{{ quiz.total_marks }}</strong>
+                Total Marks
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quiz Questions -->
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {% for question in quiz.questions.all %}
+
+        <div class="question-card">
+
+            <div class="question-heading">
+
+                <h3>
+                    <span class="question-number">
+                        {{ forloop.counter }}
+                    </span>
+
+                    {{ question.text }}
+                </h3>
+
+                <span class="marks-badge">
+                    {{ question.marks }}
+                    mark{{ question.marks|pluralize }}
+                </span>
+
+            </div>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="A"
+                    required
+                >
+
+                <strong>A.</strong>
+
+                {{ question.option_a }}
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="B"
+                >
+
+                <strong>B.</strong>
+
+                {{ question.option_b }}
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="C"
+                >
+
+                <strong>C.</strong>
+
+                {{ question.option_c }}
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="D"
+                >
+
+                <strong>D.</strong>
+
+                {{ question.option_d }}
+
+            </label>
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- Submit Button -->
+
+        <div class="quiz-submit-card">
+
+            <button
+                class="quiz-submit-btn"
+                type="submit"
+            >
+                Submit Quiz &amp; Get Result →
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

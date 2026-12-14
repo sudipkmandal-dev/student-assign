@@ -1,0 +1,8 @@
+{% extends "quiz_base.html" %}
+{% block title %}Delete Quiz{% endblock %}
+{% block content %}
+<div class="wrap"><div class="card">
+<h1>Delete Quiz?</h1><p>Are you sure you want to delete <strong>{{ quiz.title }}</strong>? All student attempts and results for this quiz will also be deleted.</p>
+<form method="post">{% csrf_token %}<div class="actions"><button class="btn btn-danger">Yes, Delete</button><a class="btn btn-secondary" href="{% url 'my_quizzes' %}">Cancel</a></div></form>
+</div></div>
+{% endblock %}

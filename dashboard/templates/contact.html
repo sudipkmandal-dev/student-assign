@@ -1,0 +1,2964 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Contact Us — Student Assignment System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ============================================================
+           RESET & GLOBAL
+        ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #172033;
+            background: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 6px 0;
+            background: transparent;
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            border-bottom: 1px solid transparent;
+            transition: background 0.45s ease, backdrop-filter 0.45s ease,
+                        box-shadow 0.45s ease, border-color 0.45s ease,
+                        padding 0.45s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border-bottom: 1px solid rgba(79, 70, 229, 0.10);
+            box-shadow: 0 10px 40px -10px rgba(49, 46, 129, 0.18);
+            padding: 0;
+        }
+
+        .nav-content {
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            transition: height 0.45s ease;
+        }
+
+        .navbar.scrolled .nav-content {
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .navbar.scrolled .logo-icon {
+            width: 46px;
+            height: 46px;
+            font-size: 20px;
+            border-radius: 13px;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(-6deg) scale(1.05);
+            box-shadow: 0 14px 32px rgba(79, 70, 229, 0.42);
+        }
+
+        .logo h2 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.6px;
+            color: #111827;
+            line-height: 1.1;
+            transition: font-size 0.4s ease;
+        }
+
+        .navbar.scrolled .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo h2 span {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: #8b93a7;
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(79, 70, 229, 0.10);
+            border-radius: 999px;
+            padding: 5px 8px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .navbar.scrolled nav {
+            background: rgba(255, 255, 255, 0.65);
+            border-color: rgba(79, 70, 229, 0.14);
+        }
+
+        nav a {
+            position: relative;
+            color: #3f4757;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 999px;
+            transition: color 0.3s ease, background 0.3s ease;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: #4f46e5;
+            background: rgba(79, 70, 229, 0.08);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 4px;
+            width: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 40%;
+        }
+
+        .nav-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-dropdown > a {
+            cursor: pointer;
+        }
+
+        .nav-dropdown > a i {
+            margin-left: 4px;
+            font-size: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(79, 70, 229, 0.12);
+            border-radius: 16px;
+            padding: 8px;
+            box-shadow: 0 20px 50px rgba(17, 24, 39, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 100;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #3f4757;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .dropdown-menu a i {
+            width: 18px;
+            text-align: center;
+            color: #4f46e5;
+            font-size: 13px;
+        }
+
+        .dropdown-menu a::after {
+            display: none;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .login-btn,
+        .register-btn {
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn {
+            color: #4f46e5;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(79, 70, 229, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .login-btn:hover {
+            background: #eef2ff;
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.15);
+        }
+
+        .register-btn {
+            color: #fff;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border: 1.5px solid transparent;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.30);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(79, 70, 229, 0.42);
+        }
+
+  /* ============================================================
+   MOBILE NAVBAR — hamburger LEFT, panel slides from LEFT
+============================================================ */
+
+/* Mobile toggle (hamburger) — moved to LEFT */
+.menu-toggle {
+    display: none;
+    order: -1;              /* put before logo */
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(79, 70, 229, 0.20);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    color: #4f46e5;
+    font-size: 18px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+}
+
+.menu-toggle:hover {
+    background: #eef2ff;
+}
+
+/* Mobile-only Login button on the right */
+.mobile-login-btn {
+    display: none;
+    order: 99;              /* push to far right */
+    margin-left: auto;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #4f46e5;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(79, 70, 229, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    white-space: nowrap;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.mobile-login-btn:hover {
+    background: #eef2ff;
+    border-color: #4f46e5;
+}
+
+/* Mobile menu drawer — slides in from LEFT */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;            /* was right: -100% */
+    right: auto;
+    width: min(360px, 88%);
+    height: 100vh;
+    z-index: 1100;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 20px 0 60px rgba(17, 24, 39, 0.15);  /* shadow on RIGHT */
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);  /* animate left */
+    overflow-y: auto;
+}
+
+.mobile-menu.open {
+    left: 0;                /* was right: 0 */
+    right: auto;
+}
+
+/* ============================================================
+   RESPONSIVE — mobile layout order
+============================================================ */
+@media (max-width: 980px) {
+    nav {
+        display: none;
+    }
+
+    /* Hide desktop button group; show only mobile Login */
+    .nav-buttons {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        order: -1;
+    }
+
+    .mobile-login-btn {
+        display: inline-flex;
+        order: 99;
+    }
+
+    /* Navbar layout: [hamburger] [logo] ......... [login] */
+    .nav-content {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .logo {
+        order: 1;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+        .mobile-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eef0f5;
+        }
+
+        .mobile-menu-close {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: none;
+            background: #f1f3f9;
+            color: #4f46e5;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: #e0e7ff;
+        }
+
+        .mobile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            color: #3f4757;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .mobile-menu a i {
+            width: 20px;
+            text-align: center;
+            color: #4f46e5;
+        }
+
+        .mobile-menu a:hover {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .mobile-menu .mobile-buttons {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 18px;
+            border-top: 1px solid #eef0f5;
+        }
+
+        .mobile-menu .mobile-buttons a {
+            justify-content: center;
+            padding: 14px;
+            font-weight: 700;
+        }
+
+        .mobile-menu .mobile-buttons .login-btn {
+            color: #4f46e5;
+            border: 1.5px solid rgba(79, 70, 229, 0.25);
+        }
+
+        .mobile-menu .mobile-buttons .register-btn {
+            color: #fff;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.35);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================================================
+           CONTACT HERO
+        ============================================================ */
+        .contact-hero {
+            position: relative;
+            padding: 170px 0 90px;
+            background:
+                radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.16), transparent 38%),
+                radial-gradient(circle at 12% 88%, rgba(79, 70, 229, 0.10), transparent 40%),
+                linear-gradient(145deg, #f7f9ff 0%, #eef2ff 55%, #f5f0ff 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .contact-hero::before {
+            content: "";
+            position: absolute;
+            width: 560px;
+            height: 560px;
+            top: -180px;
+            right: -120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            bottom: -160px;
+            left: -100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .small-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 18px;
+            border-radius: 50px;
+            color: #4f46e5;
+            background: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 28px rgba(79, 70, 229, 0.10);
+            border: 1px solid rgba(79, 70, 229, 0.12);
+            margin-bottom: 26px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .small-badge i {
+            font-size: 14px;
+            animation: sparkle 2.4s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.15); }
+        }
+
+        .contact-hero h1 {
+            font-size: clamp(38px, 5.2vw, 60px);
+            line-height: 1.06;
+            letter-spacing: -2.5px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .contact-hero h1 span {
+            display: block;
+            margin-top: 6px;
+            background: linear-gradient(95deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-hero p {
+            margin-top: 22px;
+            color: #64708a;
+            font-size: 16px;
+            line-height: 1.85;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-stat small {
+            color: #8992a5;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ============================================================
+           CONTACT CARDS
+        ============================================================ */
+        .contact-cards {
+            padding: 60px 0 100px;
+            background: #fff;
+        }
+
+        .contact-card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .contact-card {
+            padding: 32px 24px;
+            border-radius: 20px;
+            border: 1px solid #edf0f5;
+            background: #fff;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #a855f7);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: transparent;
+            box-shadow: 0 24px 50px rgba(79, 70, 229, 0.10), 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover .contact-card-icon {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: #7a8497;
+            font-size: 12.5px;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #4f46e5;
+            font-size: 13px;
+            font-weight: 700;
+            transition: gap 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            gap: 10px;
+        }
+
+        /* Color classes */
+        .blue { background: #dbeafe; color: #2563eb; }
+        .green { background: #dcfce7; color: #16a34a; }
+        .orange { background: #ffedd5; color: #ea580c; }
+        .purple { background: #ede9fe; color: #7c3aed; }
+        .pink { background: #fce7f3; color: #db2777; }
+        .cyan { background: #cffafe; color: #0891b2; }
+        .red { background: #fee2e2; color: #dc2626; }
+        .yellow { background: #fef9c3; color: #ca8a04; }
+        .teal { background: #ccfbf1; color: #0d9488; }
+        .indigo { background: #e0e7ff; color: #4338ca; }
+
+        /* ============================================================
+           CONTACT FORM SECTION
+        ============================================================ */
+        .contact-form-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #f8faff 0%, #f3f6ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(28px, 3.4vw, 38px);
+            font-weight: 900;
+            letter-spacing: -1.2px;
+            color: #0f172a;
+            line-height: 1.18;
+        }
+
+        .contact-info h2 span {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-info > p {
+            margin-top: 16px;
+            color: #737d90;
+            font-size: 14.5px;
+            line-height: 1.8;
+        }
+
+        .contact-info-list {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .contact-info-item-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item strong {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            display: block;
+        }
+
+        .contact-info-item span {
+            font-size: 12.5px;
+            color: #7a8497;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .contact-info-item a {
+            color: #4f46e5;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .social-links-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-links-row a {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid #edf0f5;
+            color: #4f46e5;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links-row a:hover {
+            background: #4f46e5;
+            color: #fff;
+            border-color: #4f46e5;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.30);
+        }
+
+        /* ---------- FORM ---------- */
+        .contact-form-card {
+            padding: 40px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 32px 80px rgba(60, 72, 120, 0.14),
+                0 2px 0 rgba(255, 255, 255, 0.6) inset;
+        }
+
+        .contact-form-card h3 {
+            font-size: 22px;
+            font-weight: 900;
+            color: #111827;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-form-card > p {
+            color: #8992a5;
+            font-size: 13px;
+            margin-bottom: 26px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-group label span {
+            color: #ef4444;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 11px;
+            border: 1.5px solid #e5e7eb;
+            background: #f9fafb;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: #111827;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-control:focus {
+            border-color: #4f46e5;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #4f46e5;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 12.5px;
+            color: #6b7280;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .checkbox-group label a {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            color: #fff;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 28px rgba(79, 70, 229, 0.30);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 38px rgba(79, 70, 229, 0.40);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ============================================================
+           OFFICES / LOCATIONS
+        ============================================================ */
+        .offices {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .section-title {
+            max-width: 680px;
+            text-align: center;
+            margin: 0 auto 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: #4f46e5;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            margin-top: 14px;
+            font-size: clamp(28px, 3.4vw, 40px);
+            line-height: 1.18;
+            font-weight: 900;
+            letter-spacing: -1.2px;
+            color: #0f172a;
+        }
+
+        .section-title h2 span {
+            color: #4f46e5;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            margin-top: 16px;
+            color: #7a8497;
+            font-size: 14.5px;
+            line-height: 1.75;
+        }
+
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .office-card {
+            padding: 32px 26px;
+            border-radius: 20px;
+            border: 1px solid #edf0f5;
+            background: #fff;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .office-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(79, 70, 229, 0.10);
+            border-color: rgba(79, 70, 229, 0.15);
+        }
+
+        .office-flag {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .office-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .office-card .office-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .office-card p {
+            color: #7a8497;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 6px;
+        }
+
+        .office-card p i {
+            color: #4f46e5;
+            width: 18px;
+            font-size: 12px;
+        }
+
+        /* ============================================================
+           FAQ SECTION
+        ============================================================ */
+        .contact-faq {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #f8faff 0%, #f3f6ff 100%);
+        }
+
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #edf0f5;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(79, 70, 229, 0.20);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1f2937;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            color: #4f46e5;
+        }
+
+        .faq-question i {
+            font-size: 14px;
+            color: #4f46e5;
+            transition: transform 0.35s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-question {
+            color: #4f46e5;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 24px 20px;
+            color: #7a8497;
+            font-size: 13.5px;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* ============================================================
+           SUPPORT HOURS
+        ============================================================ */
+        .support-hours {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .support-hours-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .support-card {
+            padding: 30px 26px;
+            border-radius: 20px;
+            border: 1px solid #edf0f5;
+            background: #fff;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(79, 70, 229, 0.10);
+        }
+
+        .support-card-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .support-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .support-card p {
+            color: #7a8497;
+            font-size: 12.5px;
+            line-height: 1.7;
+        }
+
+        .support-card .support-time {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            background: #dcfce7;
+            color: #16a34a;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           CTA
+        ============================================================ */
+        .cta {
+            padding: 100px 0;
+        }
+
+        .cta-box {
+            width: 92%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 32px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.35), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.40), transparent 45%),
+                linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+            box-shadow: 0 32px 80px rgba(79, 70, 229, 0.28);
+        }
+
+        .cta-box::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            bottom: -100px;
+            left: -70px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .cta-box .section-label {
+            color: #c4b5fd;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2 {
+            margin-top: 14px;
+            font-size: clamp(26px, 3.4vw, 38px);
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -1.2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2 span {
+            color: #c4b5fd;
+        }
+
+        .cta-box p {
+            margin-top: 14px;
+            opacity: 0.82;
+            font-size: 14.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 16px 30px;
+            border-radius: 13px;
+            color: #4338ca;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+        }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        footer {
+            position: relative;
+            padding: 80px 0 0;
+            color: #cbd5e1;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.16), transparent 35%),
+                radial-gradient(circle at 5% 90%, rgba(79, 70, 229, 0.14), transparent 40%),
+                linear-gradient(180deg, #0b1120 0%, #111827 60%, #0f172a 100%);
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.8fr 0.9fr 0.9fr 0.9fr 1.3fr;
+            gap: 40px;
+            padding-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            gap: 12px;
+        }
+
+        .footer-brand .logo-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 21px;
+            border-radius: 14px;
+        }
+
+        .footer-brand .logo h2 {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .footer-brand .logo p {
+            color: #8b93a7;
+            font-size: 10px;
+        }
+
+        .footer-description {
+            max-width: 300px;
+            margin-top: 18px;
+            color: #9ca3af;
+            font-size: 12.5px;
+            line-height: 1.8;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            color: #fff;
+            background: #4f46e5;
+            border-color: #4f46e5;
+            transform: translateY(-3px);
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .footer-column h4 {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 24px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #4f46e5, #a855f7);
+        }
+
+        .footer-column a,
+        .footer-column p {
+            color: #9ca3af;
+            font-size: 12.5px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        .footer-column i {
+            margin-right: 8px;
+            color: #6b7280;
+            width: 16px;
+            font-size: 13px;
+        }
+
+        .footer-column a:hover i {
+            color: #a855f7;
+        }
+
+        .footer-newsletter {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-newsletter p {
+            font-size: 12px;
+            color: #9ca3af;
+            line-height: 1.7;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 12.5px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #6b7280;
+        }
+
+        .newsletter-form input:focus {
+            border-color: #6366f1;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .newsletter-form button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .copyright {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .copyright span {
+            color: #a855f7;
+            font-weight: 700;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal a {
+            color: #6b7280;
+            font-size: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            background: rgba(79, 70, 229, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.20);
+            color: #a5b4fc;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .footer-bottom-badge i {
+            font-size: 11px;
+            color: #22c55e;
+        }
+
+        /* ============================================================
+           TOAST
+        ============================================================ */
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            padding: 16px 24px;
+            border-radius: 14px;
+            color: #fff;
+            background: linear-gradient(135deg, #111827, #1f2937);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.30);
+            font-size: 13.5px;
+            font-weight: 600;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(24px);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2000;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .toast i {
+            color: #22c55e;
+            font-size: 16px;
+        }
+
+        /* ============================================================
+           BACK TO TOP
+        ============================================================ */
+        .back-to-top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            box-shadow: 0 10px 28px rgba(79, 70, 229, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: all 0.4s ease;
+            z-index: 900;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(79, 70, 229, 0.45);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 1200px) {
+            .footer-content {
+                grid-template-columns: 1.6fr 0.9fr 0.9fr 0.9fr 1.2fr;
+                gap: 30px;
+            }
+
+            .contact-card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 980px) {
+            .nav-content {
+                height: 80px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .contact-hero {
+                padding: 150px 0 70px;
+            }
+
+            .contact-form-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .offices-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+
+            .support-hours-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 36px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-description {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: 92%;
+            }
+
+            .navbar {
+                padding: 4px 0;
+            }
+
+            .navbar.scrolled {
+                padding: 0;
+            }
+
+            .nav-content {
+                height: 74px;
+            }
+
+            .navbar.scrolled .nav-content {
+                height: 66px;
+            }
+
+            .logo-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 20px;
+                border-radius: 13px;
+            }
+
+            .navbar.scrolled .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 17px;
+                border-radius: 11px;
+            }
+
+            .logo h2 {
+                font-size: 18px;
+            }
+
+            .navbar.scrolled .logo h2 {
+                font-size: 16.5px;
+            }
+
+            .logo p {
+                font-size: 9px;
+                letter-spacing: 1.2px;
+            }
+
+            .menu-toggle {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+
+            .contact-hero {
+                padding: 130px 0 60px;
+            }
+
+            .contact-hero h1 {
+                font-size: clamp(32px, 7vw, 42px);
+                letter-spacing: -1.5px;
+            }
+
+            .contact-hero p {
+                font-size: 14.5px;
+            }
+
+            .hero-stats {
+                gap: 28px;
+            }
+
+            .hero-stat strong {
+                font-size: 22px;
+            }
+
+            .contact-card-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+                gap: 16px;
+            }
+
+            .contact-cards {
+                padding: 50px 0 70px;
+            }
+
+            .contact-form-section {
+                padding: 70px 0;
+            }
+
+            .contact-form-card {
+                padding: 28px 22px;
+                border-radius: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .offices,
+            .contact-faq,
+            .support-hours {
+                padding: 70px 0;
+            }
+
+            .section-title {
+                margin-bottom: 45px;
+            }
+
+            .section-title h2 {
+                font-size: clamp(26px, 5.5vw, 32px);
+            }
+
+            .contact-info h2 {
+                font-size: clamp(26px, 5.5vw, 32px);
+            }
+
+            .cta {
+                padding: 70px 0;
+            }
+
+            .cta-box {
+                padding: 55px 26px;
+                border-radius: 24px;
+            }
+
+            .cta-box h2 {
+                font-size: clamp(24px, 5.5vw, 30px);
+            }
+
+            footer {
+                padding-top: 60px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 36px;
+                padding-bottom: 40px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .footer-legal {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .toast {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .back-to-top {
+                right: 20px;
+                bottom: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 94%;
+            }
+
+            .nav-content {
+                height: 68px;
+            }
+
+            .navbar.scrolled .nav-content {
+                height: 62px;
+            }
+
+            .logo-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+                border-radius: 12px;
+            }
+
+            .navbar.scrolled .logo-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .logo h2 {
+                font-size: 16px;
+                letter-spacing: -0.4px;
+            }
+
+            .navbar.scrolled .logo h2 {
+                font-size: 15px;
+            }
+
+            .logo p {
+                display: none;
+            }
+
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                border-radius: 10px;
+            }
+
+            .contact-hero {
+                padding: 110px 0 50px;
+            }
+
+            .contact-hero h1 {
+                font-size: clamp(28px, 8vw, 36px);
+                letter-spacing: -1.2px;
+            }
+
+            .contact-hero p {
+                font-size: 13.5px;
+            }
+
+            .small-badge {
+                font-size: 10.5px;
+                padding: 8px 13px;
+                margin-bottom: 20px;
+            }
+
+            .hero-stats {
+                gap: 22px;
+            }
+
+            .hero-stat strong {
+                font-size: 20px;
+            }
+
+            .hero-stat small {
+                font-size: 10px;
+            }
+
+            .contact-form-card {
+                padding: 22px 18px;
+            }
+
+            .contact-form-card h3 {
+                font-size: 19px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: clamp(23px, 6vw, 28px);
+            }
+
+            .section-title p {
+                font-size: 13px;
+            }
+
+            .cta {
+                padding: 55px 0;
+            }
+
+            .cta-box {
+                padding: 42px 20px;
+                border-radius: 20px;
+            }
+
+            .cta-box h2 {
+                font-size: clamp(21px, 6vw, 26px);
+            }
+
+            .cta-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 22px;
+                font-size: 13px;
+            }
+
+            footer {
+                padding-top: 50px;
+            }
+
+            .footer-brand .logo-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+
+            .footer-brand .logo h2 {
+                font-size: 17px;
+            }
+
+            .footer-description {
+                font-size: 12px;
+            }
+
+            .footer-column h4 {
+                font-size: 13px;
+            }
+
+            .footer-column a,
+            .footer-column p {
+                font-size: 12px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form button {
+                width: 100%;
+            }
+
+            .copyright {
+                font-size: 11px;
+            }
+
+            .footer-legal a {
+                font-size: 11px;
+            }
+
+            .footer-bottom-badge {
+                font-size: 10px;
+            }
+
+            .toast {
+                left: 14px;
+                right: 14px;
+                bottom: 14px;
+                font-size: 12px;
+                padding: 13px 18px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .contact-hero h1 {
+                font-size: 26px;
+            }
+
+            .contact-hero p {
+                font-size: 12.5px;
+            }
+
+            .logo h2 {
+                font-size: 14.5px;
+            }
+
+            .logo-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<header class="navbar" id="navbar">
+    <div class="container nav-content">
+
+        <!-- 1. Hamburger (LEFT on mobile) -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- 2. Logo (center-left) -->
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <a href="{% url 'home' %}">
+                <div>
+                    <h2>Student<span>Assign</span></h2>
+                    <p>Academic Portal</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- 3. Desktop nav links -->
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'home' %}#features">Features</a>
+            <div class="nav-dropdown">
+                <a href="#">Resources <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="{% url 'home' %}#how"><i class="fa-solid fa-list-ol"></i> How It Works</a>
+                    <a href="{% url 'home' %}#testimonials"><i class="fa-solid fa-quote-left"></i> Testimonials</a>
+                    <a href="{% url 'home' %}#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                    <a href="{% url 'home' %}#blog"><i class="fa-solid fa-newspaper"></i> Blog & News</a>
+                </div>
+            </div>
+            <a href="{% url 'home' %}#pricing">Pricing</a>
+            <a href="{% url 'home' %}#about">About</a>
+            <a href="{% url 'home' %}#team">Team</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <!-- 4. Desktop buttons -->
+        <div class="nav-buttons">
+            <a href="{% url 'login' %}" class="login-btn">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+            </a>
+            <a href="{% url 'register' %}" class="register-btn">
+                <i class="fa-solid fa-user-plus"></i> Register
+            </a>
+        </div>
+
+        <!-- 5. Mobile-only Login button (RIGHT side) -->
+        <a href="{% url 'login' %}" class="mobile-login-btn">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+        </a>
+
+    </div>
+</header>
+
+<!-- ============================================================
+     MOBILE MENU OVERLAY & DRAWER
+============================================================ -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <div class="logo">
+            <div class="logo-icon" style="width:44px;height:44px;font-size:19px;">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h2 style="font-size:17px;">Student<span>Assign</span></h2>
+            </div>
+        </div>
+        <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="{% url 'home' %}#features"><i class="fa-solid fa-layer-group"></i> Features</a>
+    <a href="{% url 'home' %}#how"><i class="fa-solid fa-list-ol"></i> How It Works</a>
+    <a href="{% url 'home' %}#testimonials"><i class="fa-solid fa-quote-left"></i> Testimonials</a>
+    <a href="{% url 'home' %}#pricing"><i class="fa-solid fa-tag"></i> Pricing</a>
+    <a href="{% url 'home' %}#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a href="{% url 'home' %}#about"><i class="fa-solid fa-circle-info"></i> About</a>
+    <a href="{% url 'home' %}#team"><i class="fa-solid fa-users"></i> Team</a>
+    <a href="{% url 'home' %}#blog"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i> Contact</a>
+
+    <div class="mobile-buttons">
+        <a href="{% url 'login' %}" class="login-btn">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+        </a>
+        <a href="{% url 'register' %}" class="register-btn">
+            <i class="fa-solid fa-user-plus"></i> Register
+        </a>
+    </div>
+</aside>
+
+<!-- ============================================================
+     CONTACT HERO
+============================================================ -->
+<section class="contact-hero" id="contact">
+    <div class="container contact-hero-content">
+        <div class="small-badge">
+            <i class="fa-solid fa-headset"></i>
+            We're Here to Help — 24/7 Support
+        </div>
+
+        <h1>
+            Get in Touch
+            <span>With Our Team</span>
+        </h1>
+
+        <p>
+            Have a question, need help, or want to share feedback? Our dedicated support
+            team is always ready to assist you. Reach out through any channel below and
+            we'll get back to you within 24 hours.
+        </p>
+
+
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT CARDS
+============================================================ -->
+<section class="contact-cards">
+    <div class="container contact-card-grid">
+        <div class="contact-card">
+            <div class="contact-card-icon blue">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h3>Email Support</h3>
+            <p>Send us an email and we'll reply within 24 hours.</p>
+            <a href="mailto:support@studentassign.com">
+                support@studentassign.com <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-card-icon green">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <h3>Phone Support</h3>
+            <p>Call us during business hours for immediate help.</p>
+            <a href="tel:+919876543210">
+                +91 98765 43210 <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-card-icon purple">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <h3>Live Chat</h3>
+            <p>Chat with our support team in real-time.</p>
+            <a href="#" onclick="event.preventDefault(); showToast('Live chat opening... 💬');">
+                Start Chat <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-card-icon orange">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3>Visit Us</h3>
+            <p>Come say hello at our headquarters.</p>
+            <a href="#offices">
+                View Offices <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT FORM SECTION
+============================================================ -->
+<section class="contact-form-section">
+    <div class="container contact-form-grid">
+        <!-- Left info -->
+        <div class="contact-info">
+            <span class="section-label">Send Message</span>
+            <h2 style="margin-top:14px;">
+                Let's Start a
+                <span>Conversation</span>
+            </h2>
+            <p>
+                Fill out the form and our team will get back to you as soon as possible.
+                We're always happy to help you with any questions about our platform.
+            </p>
+
+            <div class="contact-info-list">
+                <div class="contact-info-item">
+                    <div class="contact-info-item-icon blue">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <strong>Email Us</strong>
+                        <a href="mailto:support@studentassign.com">support@studentassign.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-item-icon green">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <strong>Call Us</strong>
+                        <a href="tel:+919876543210">+91 98765 43210</a>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-item-icon purple">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <strong>Support Hours</strong>
+                        <span>Mon – Sat: 9:00 AM – 9:00 PM IST</span>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-item-icon orange">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <strong>Our Office</strong>
+                        <span>Academic City, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <h4>Follow Us</h4>
+                <div class="social-links-row">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form -->
+        <div class="contact-form-card">
+            <h3>Send Us a Message</h3>
+            <p>We usually respond within 2 business hours.</p>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span>*</span></label>
+                        <input type="text" id="firstName" class="form-control" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span>*</span></label>
+                        <input type="text" id="lastName" class="form-control" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject <span>*</span></label>
+                    <select id="subject" class="form-control" required>
+                        <option value="">Select a subject...</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="technical">Technical Support</option>
+                        <option value="billing">Billing & Payments</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="bug">Report a Bug</option>
+                        <option value="partnership">Partnership</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message <span>*</span></label>
+                    <textarea id="message" class="form-control" placeholder="Tell us how we can help you..." required></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacy" required>
+                    <label for="privacy">
+                        I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.
+                        My data will be processed according to the privacy policy.
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     OFFICES / LOCATIONS
+============================================================ -->
+<section class="offices" id="offices">
+    <div class="section-title">
+        <span class="section-label">Global Offices</span>
+        <h2>Visit Us <span>Anywhere</span></h2>
+        <p>We have offices around the world to serve you better.</p>
+    </div>
+
+    <div class="container offices-grid">
+        <div class="office-card">
+            <div class="office-flag blue">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <h3>India — Headquarters</h3>
+            <span class="office-tag">Main Office</span>
+            <p><i class="fa-solid fa-location-dot"></i> 123 Academic Street, Academic City, 560001</p>
+            <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+            <p><i class="fa-solid fa-envelope"></i> india@studentassign.com</p>
+        </div>
+
+        <div class="office-card">
+            <div class="office-flag purple">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <h3>United States</h3>
+            <span class="office-tag">North America</span>
+            <p><i class="fa-solid fa-location-dot"></i> 456 Tech Avenue, San Francisco, CA 94105</p>
+            <p><i class="fa-solid fa-phone"></i> +1 (415) 555-0123</p>
+            <p><i class="fa-solid fa-envelope"></i> usa@studentassign.com</p>
+        </div>
+
+        <div class="office-card">
+            <div class="office-flag green">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <h3>United Kingdom</h3>
+            <span class="office-tag">Europe</span>
+            <p><i class="fa-solid fa-location-dot"></i> 789 Education Lane, London, EC1A 1BB</p>
+            <p><i class="fa-solid fa-phone"></i> +44 20 7946 0123</p>
+            <p><i class="fa-solid fa-envelope"></i> uk@studentassign.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SUPPORT HOURS
+============================================================ -->
+<section class="support-hours">
+    <div class="section-title">
+        <span class="section-label">Support Availability</span>
+        <h2>We're Available <span>When You Need Us</span></h2>
+        <p>Multiple support channels with varying response times to fit your needs.</p>
+    </div>
+
+    <div class="container support-hours-grid">
+        <div class="support-card">
+            <div class="support-card-icon blue">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <h3>Live Chat</h3>
+            <p>Get instant answers from our support team via live chat.</p>
+            <span class="support-time">
+                <i class="fa-solid fa-circle" style="font-size:6px;"></i> Always Available
+            </span>
+        </div>
+
+        <div class="support-card">
+            <div class="support-card-icon green">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h3>Email Support</h3>
+            <p>Send detailed inquiries and receive a response within 24 hours.</p>
+            <span class="support-time">
+                <i class="fa-solid fa-circle" style="font-size:6px;"></i> 24h Response
+            </span>
+        </div>
+
+        <div class="support-card">
+            <div class="support-card-icon orange">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <h3>Phone Support</h3>
+            <p>Speak directly with our team for urgent matters.</p>
+            <span class="support-time">
+                <i class="fa-solid fa-circle" style="font-size:6px;"></i> 9 AM – 9 PM
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT FAQ
+============================================================ -->
+<section class="contact-faq">
+    <div class="section-title">
+        <span class="section-label">Contact FAQ</span>
+        <h2>Common <span>Questions</span></h2>
+        <p>Quick answers to questions you may have before reaching out.</p>
+    </div>
+
+    <div class="faq-list">
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How quickly will I get a response?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>We typically respond to emails within 24 hours and live chat within minutes.
+                   For urgent matters, we recommend using phone support during business hours
+                   for the fastest response.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you offer support in multiple languages?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes! Our support team is fluent in English, Hindi, Spanish, French, and
+                   German. When you contact us, please let us know your preferred language
+                   and we'll connect you with the right team member.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Can I schedule a demo or product walkthrough?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Absolutely! For Enterprise plans, we offer personalized demos and
+                   walkthroughs. Fill out the contact form with "Partnership" or "Enterprise"
+                   as the subject, and our sales team will schedule a session with you.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How do I report a bug or security issue?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>For bug reports, use the contact form with "Report a Bug" as the subject
+                   and include as much detail as possible. For security issues, please email
+                   security@studentassign.com directly — we take these very seriously and
+                   respond within 4 hours.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Can I visit your office in person?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, we welcome visitors at our headquarters. Please schedule an
+                   appointment at least 48 hours in advance by emailing
+                   visit@studentassign.com or calling our main office number.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you provide support for educational institutions?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes! We have a dedicated team for schools, colleges, and universities.
+                   Email edu@studentassign.com or use the contact form with "Partnership"
+                   selected to connect with our education specialists.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CTA
+============================================================ -->
+<section class="cta">
+    <div class="cta-box">
+        <span class="section-label">Still Have Questions?</span>
+        <h2>
+            We're Just a Message
+            <span>Away</span>
+        </h2>
+        <p>Our friendly support team is ready to help you with anything you need.</p>
+        <a href="{% url 'register' %}" class="cta-btn">
+            Create Your Account
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h2>Student<span>Assign</span></h2>
+                        <p>Academic Portal</p>
+                    </div>
+                </div>
+                <p class="footer-description">
+                    Making academic assignment management easier, smarter and more organized.
+                    Join thousands of students who stay ahead with our platform.
+                </p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Product</h4>
+                <a href="{% url 'home' %}#features"><i class="fa-solid fa-layer-group"></i>Features</a>
+                <a href="{% url 'home' %}#pricing"><i class="fa-solid fa-tag"></i>Pricing</a>
+                <a href="{% url 'home' %}#how"><i class="fa-solid fa-list-ol"></i>How It Works</a>
+                <a href="{% url 'home' %}#faq"><i class="fa-solid fa-circle-question"></i>FAQ</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Company</h4>
+                <a href="{% url 'home' %}#about"><i class="fa-solid fa-circle-info"></i>About Us</a>
+                <a href="{% url 'home' %}#team"><i class="fa-solid fa-users"></i>Our Team</a>
+                <a href="{% url 'home' %}#blog"><i class="fa-solid fa-newspaper"></i>Blog</a>
+                <a href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i>Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Account</h4>
+                <a href="{% url 'login' %}"><i class="fa-solid fa-arrow-right-to-bracket"></i>Login</a>
+                <a href="{% url 'register' %}"><i class="fa-solid fa-user-plus"></i>Register</a>
+                <a href="#"><i class="fa-solid fa-key"></i>Forgot Password</a>
+                <a href="#"><i class="fa-solid fa-shield-halved"></i>Privacy Policy</a>
+                <a href="#"><i class="fa-solid fa-file-contract"></i>Terms of Service</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Stay Connected</h4>
+                <p><i class="fa-solid fa-envelope"></i>support@studentassign.com</p>
+                <p><i class="fa-solid fa-phone"></i>+91 98765 43210</p>
+                <p><i class="fa-solid fa-location-dot"></i>Academic City, India</p>
+
+                <div class="footer-newsletter">
+                    <p>Subscribe to get assignment tips and updates.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully! 🎉'); this.reset();">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" aria-label="Subscribe">
+                            <i class="fa-solid fa-paper-plane" style="color: white;"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">
+                © 2026 <span>Student Assignment System</span>. All Rights Reserved.
+            </p>
+            <div class="footer-legal">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <span class="footer-bottom-badge">
+                <i class="fa-solid fa-circle"></i> All systems operational
+            </span>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================================
+     TOAST
+============================================================ -->
+<div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Welcome to Student Assignment System</span>
+</div>
+
+<!-- ============================================================
+     BACK TO TOP
+============================================================ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+    /* ---------- NAVBAR SCROLL EFFECT ---------- */
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 30) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }, { passive: true });
+
+    /* ---------- MOBILE MENU ---------- */
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+        mobileMenu.classList.add('open');
+        menuOverlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        mobileMenu.classList.remove('open');
+        menuOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+    });
+
+    /* ---------- TOAST ---------- */
+    let toastTimer = null;
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    /* ---------- CONTACT FORM SUBMIT ---------- */
+    function handleContactSubmit(event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value.trim();
+
+        if (!firstName || !lastName || !email || !subject || !message) {
+            showToast('Please fill in all required fields. ⚠️');
+            return;
+        }
+
+        // Simulate submission
+        const btn = event.target.querySelector('.submit-btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+        btn.disabled = true;
+
+        setTimeout(function () {
+            btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message Sent!';
+            showToast('Thank you, ' + firstName + '! Your message has been sent. 🎉');
+
+            setTimeout(function () {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                document.getElementById('contactForm').reset();
+            }, 2500);
+        }, 1500);
+    }
+
+    /* ---------- FAQ ACCORDION ---------- */
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(function (item) {
+        const question = item.querySelector('.faq-question');
+
+        question.addEventListener('click', function () {
+            const isActive = item.classList.contains('active');
+
+            faqItems.forEach(function (faq) {
+                faq.classList.remove('active');
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    /* ---------- SCROLL ANIMATION ---------- */
+    const cards = document.querySelectorAll('.contact-card, .office-card, .support-card');
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        cards.forEach(function (card) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(28px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    }
+
+    /* ---------- SMOOTH SCROLL ---------- */
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#' || targetId.length === 1) return;
+
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                const navHeight = navbar.offsetHeight;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    /* ---------- BACK TO TOP ---------- */
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 500) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    }, { passive: true });
+
+    backToTop.addEventListener('click', function () {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+</body>
+</html>

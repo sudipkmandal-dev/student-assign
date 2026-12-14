@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+Teacher Management
+</title>
+
+<style>
+
+/* ==============================
+   General Page
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+
+/* ==============================
+   Main Container
+   ============================== */
+
+body > h1,
+body > form,
+body > table {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==============================
+   Heading
+   ============================== */
+
+h1 {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #123b78;
+}
+
+
+/* ==============================
+   Search Area
+   ============================== */
+
+form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+form input[type="text"] {
+    width: 380px;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #d1d9e6;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+form input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+form button {
+    height: 48px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+form button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+
+/* ==============================
+   Table
+   ============================== */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+
+/* Table Header */
+
+table tr:first-child {
+    background: #2563eb;
+}
+
+table th {
+    padding: 18px 20px;
+    text-align: left;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+}
+
+
+/* Table Data */
+
+table td {
+    padding: 18px 20px;
+    border: none;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 15px;
+    color: #374151;
+}
+
+
+/* Last row */
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Hover effect */
+
+table tr:not(:first-child):hover {
+    background: #f8fafc;
+}
+
+
+/* ==============================
+   Status
+   ============================== */
+
+table td:nth-child(3) {
+    font-weight: 600;
+}
+
+
+/* ==============================
+   Action Links
+   ============================== */
+
+table a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #2563eb;
+    transition: 0.2s;
+}
+
+table a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   No Teacher Found
+   ============================== */
+
+table td[colspan="4"] {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   Responsive Design
+   ============================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    form input[type="text"] {
+        width: 100%;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    table th,
+    table td {
+        padding: 12px 10px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1>
+
+Teacher Management
+
+</h1>
+
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+value="{{ search }}"
+placeholder="Search Teacher">
+
+<button type="submit">
+
+Search
+
+</button>
+
+</form>
+
+
+<br>
+
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Username</th>
+
+<th>Email</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+
+{% for teacher in teachers %}
+
+<tr>
+
+<td>{{ teacher.user.username }}</td>
+
+<td>{{ teacher.user.email }}</td>
+
+<td>
+
+{% if teacher.is_approved %}
+
+Approved
+
+{% else %}
+
+Pending
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if not teacher.is_approved %}
+
+<a href="{% url 'approve_teacher' teacher.id %}">
+
+Approve
+
+</a>
+
+|
+
+{% endif %}
+
+<a href="{% url 'delete_teacher' teacher.id %}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4">
+
+No Teacher Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,1622 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submitted Assignments | StudentAssign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+    /* ================= GLOBAL ================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        min-height: 100%;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f4f6fb;
+        color: #1e293b;
+        overflow-x: hidden;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+
+    /* ================= HEADER ================= */
+
+    .navbar {
+        width: 100%;
+        height: 92px;
+        min-height: 92px;
+        padding: 15px 5%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        background: #ffffff;
+        border: 1px solid #e9edf5;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .brand-logo {
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #5145ed, #8038ed);
+        border-radius: 19px;
+
+        box-shadow: 0 8px 20px rgba(91,65,235,.22);
+    }
+
+    .brand-logo svg {
+        width: 33px;
+        height: 33px;
+        color: white;
+    }
+
+    .brand-text h2 {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -.7px;
+        color: #42158f;
+    }
+
+    .brand-text h2 span {
+        color: #5545f5;
+    }
+
+    .brand-text p {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8992a8;
+        margin-top: 4px;
+    }
+
+
+    /* ================= LOGOUT BUTTON ================= */
+
+    .logout-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+
+        padding: 15px 27px;
+
+        background: linear-gradient(135deg, #5145ed, #6848ed);
+        color: white;
+
+        font-size: 16px;
+        font-weight: 700;
+
+        border: none;
+        border-radius: 13px;
+
+        box-shadow: 0 7px 18px rgba(81,69,237,.22);
+
+        transition: .3s ease;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .logout-btn svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .logout-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 23px rgba(81,69,237,.32);
+    }
+
+
+    /* ================= MAIN LAYOUT ================= */
+
+    .container {
+        display: flex;
+        align-items: stretch;
+
+        width: 100%;
+        min-height: calc(100vh - 92px);
+
+        margin-top: 92px;
+    }
+
+
+    /* ================= SIDEBAR ================= */
+
+    .sidebar {
+        width: 285px;
+        min-width: 285px;
+        max-width: 285px;
+
+        height: calc(100vh - 92px);
+
+        padding: 28px 17px 20px;
+
+        background: #ffffff;
+        border-right: 1px solid #e7eaf1;
+
+        display: flex;
+        flex-direction: column;
+
+        position: fixed;
+        top: 92px;
+        left: 0;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        z-index: 500;
+
+        scrollbar-width: thin;
+        scrollbar-color: #c9cde0 transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #c9cde0;
+        border-radius: 10px;
+    }
+
+    .sidebar h3 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+
+        padding: 0 12px;
+        margin: 4px 0 20px;
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1px;
+
+        color: #64748b;
+        flex-shrink: 0;
+    }
+
+    .sidebar h3::before {
+        content: "";
+
+        width: 5px;
+        height: 21px;
+
+        background: #6554ed;
+        border-radius: 5px;
+    }
+
+
+    /* ================= SIDEBAR MENU ================= */
+
+    .sidebar ul {
+        list-style: none;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 9px;
+        width: 100%;
+        flex-shrink: 0;
+    }
+
+    .sidebar ul li {
+        width: 100%;
+        min-height: 58px;
+
+        border: 1px solid transparent;
+        border-radius: 13px;
+
+        transition: all .25s ease;
+    }
+
+    .sidebar ul li a {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        width: 100%;
+        min-height: 58px;
+
+        padding: 10px 12px;
+
+        color: #26354b;
+
+        font-size: 15px;
+        font-weight: 650;
+
+        border-radius: 13px;
+
+        transition: all .25s ease;
+    }
+
+    .menu-icon {
+        width: 39px;
+        height: 39px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #f0f2f8;
+        border-radius: 11px;
+
+        color: #64748b;
+        font-size: 21px;
+
+        transition: .25s ease;
+    }
+
+    .sidebar ul li:hover {
+        background: #f0edff;
+        border-color: #ded8ff;
+
+        box-shadow: 0 5px 15px rgba(81,69,237,.10);
+        transform: translateX(3px);
+    }
+
+    .sidebar ul li:hover a {
+        color: #5545ed;
+    }
+
+    .sidebar ul li:hover .menu-icon {
+        background: #e3deff;
+        color: #5545ed;
+    }
+
+    /* ACTIVE MENU */
+
+    .sidebar ul li.active {
+        background: #efedff;
+        border-color: #ded8ff;
+
+        box-shadow: 0 5px 14px rgba(81,69,237,.09);
+    }
+
+    .sidebar ul li.active a {
+        color: #5545ed;
+    }
+
+    .sidebar ul li.active .menu-icon {
+        background: #6251ed;
+        color: #ffffff;
+    }
+
+
+    /* ================= DIVIDER ================= */
+
+    .sidebar-divider {
+        width: 100%;
+        height: 1px;
+
+        background: #e3e8f1;
+        margin: 23px 0;
+
+        flex-shrink: 0;
+    }
+
+
+    /* ================= SIDEBAR FOOTER ================= */
+
+    .sidebar-footer {
+        margin-top: auto;
+        padding: 15px 12px;
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        background: #f7f6ff;
+
+        border: 1px solid #e7e3ff;
+        border-radius: 13px;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer-icon {
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #6251ed, #9060ee);
+
+        border-radius: 11px;
+
+        color: white;
+        font-size: 22px;
+    }
+
+    .sidebar-footer strong {
+        display: block;
+        font-size: 13px;
+        color: #263248;
+    }
+
+    .sidebar-footer span {
+        display: block;
+        font-size: 11px;
+        color: #8993a9;
+        margin-top: 4px;
+    }
+
+
+    /* ================= MAIN CONTENT ================= */
+
+    .content {
+        flex: 1;
+        min-width: 0;
+
+        margin-left: 285px;
+
+        padding: 38px 35px;
+
+        background:
+            radial-gradient(
+                circle at 95% 5%,
+                rgba(112,91,255,.08),
+                transparent 30%
+            ),
+            #f5f7fc;
+
+        min-height: calc(100vh - 92px);
+    }
+
+
+    /* ================= WELCOME HEADER ================= */
+
+    .welcome-header {
+        margin-bottom: 30px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .welcome-header h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1e293b;
+    }
+
+    .welcome-header h1 span {
+        color: #6049ed;
+    }
+
+    .welcome-header p {
+        margin-top: 8px;
+        color: #8490a6;
+        font-size: 14px;
+    }
+
+    .welcome-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 10px 17px;
+
+        background: #e6fff3;
+        color: #059669;
+
+        border-radius: 30px;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* ================= PAGE TITLE ================= */
+
+    .page-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        flex-wrap: wrap;
+        gap: 15px;
+
+        margin-bottom: 22px;
+    }
+
+    .page-title h2 {
+        font-size: 22px;
+        font-weight: 800;
+        color: #263248;
+    }
+
+    .page-title p {
+        margin-top: 7px;
+        color: #8792a7;
+        font-size: 13px;
+    }
+
+    .page-title span {
+        background: #efedff;
+        color: #5545ed;
+
+        padding: 10px 17px;
+
+        border-radius: 30px;
+
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+
+    /* ================= TABLE CARD ================= */
+
+    .table-card {
+        width: 100%;
+
+        background: #ffffff;
+
+        border: 1px solid #e9edf5;
+        border-radius: 17px;
+
+        padding: 20px;
+
+        box-shadow: 0 7px 22px rgba(31,41,75,.05);
+
+        overflow-x: auto;
+    }
+
+    .table-card::-webkit-scrollbar {
+        height: 7px;
+    }
+
+    .table-card::-webkit-scrollbar-thumb {
+        background: #c9cde0;
+        border-radius: 10px;
+    }
+
+
+    /* ================= TABLE ================= */
+
+    table {
+        width: 100%;
+        min-width: 950px;
+
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
+    thead {
+        background: #f0edff;
+    }
+
+    th {
+        padding: 16px 13px;
+
+        text-align: left;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        color: #5545ed;
+
+        white-space: nowrap;
+
+        border-bottom: 1px solid #e5e1ff;
+    }
+
+    th:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    th:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    td {
+        padding: 16px 13px;
+
+        border-bottom: 1px solid #edf0f5;
+
+        font-size: 13px;
+        font-weight: 500;
+
+        color: #475569;
+
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: .2s ease;
+    }
+
+    tbody tr:hover {
+        background: #fafaff;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* ================= VIEW FILE BUTTON ================= */
+
+    .file-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 9px 14px;
+
+        background: linear-gradient(135deg, #5145ed, #6848ed);
+
+        color: white;
+
+        border-radius: 9px;
+
+        font-size: 12px;
+        font-weight: 700;
+
+        white-space: nowrap;
+
+        transition: .25s ease;
+    }
+
+    .file-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(81,69,237,.22);
+    }
+
+
+    /* ================= MARKS ================= */
+
+    .marks {
+        display: inline-block;
+
+        padding: 7px 12px;
+
+        border-radius: 20px;
+
+        background: #dcfce7;
+        color: #166534;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        white-space: nowrap;
+    }
+
+
+    /* ================= FEEDBACK ================= */
+
+    .feedback {
+        color: #64748b;
+        font-style: italic;
+
+        line-height: 1.6;
+    }
+
+
+    /* ================= STATUS ================= */
+
+    .status {
+        display: inline-block;
+
+        padding: 7px 12px;
+
+        background: #e0e7ff;
+        color: #4338ca;
+
+        border-radius: 20px;
+
+        font-size: 11px;
+        font-weight: 800;
+
+        white-space: nowrap;
+    }
+
+
+    /* ================= EMPTY MESSAGE ================= */
+
+    .empty {
+        text-align: center;
+
+        padding: 55px 20px !important;
+
+        color: #8490a6;
+
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+    /* ================= LOGOUT MODAL ================= */
+
+    .logout-modal-overlay {
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(20, 27, 45, .58);
+
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        z-index: 9999;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: opacity .25s ease, visibility .25s ease;
+    }
+
+    .logout-modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .logout-modal {
+        width: 100%;
+        max-width: 525px;
+
+        background: #ffffff;
+
+        border-radius: 28px;
+
+        padding: 42px 36px 38px;
+
+        text-align: center;
+
+        box-shadow: 0 25px 80px rgba(0,0,0,.22);
+
+        transform: translateY(20px) scale(.96);
+
+        transition: transform .3s ease;
+    }
+
+    .logout-modal-overlay.show .logout-modal {
+        transform: translateY(0) scale(1);
+    }
+
+    .logout-modal-icon {
+        width: 82px;
+        height: 82px;
+
+        margin: 0 auto 25px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #f0edff;
+
+        border-radius: 24px;
+
+        color: #6049ed;
+    }
+
+    .logout-modal-icon svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .logout-modal h2 {
+        font-size: 28px;
+        font-weight: 800;
+
+        color: #202b3e;
+        margin-bottom: 17px;
+    }
+
+    .logout-modal p {
+        font-size: 16px;
+        line-height: 1.8;
+
+        color: #8490a6;
+        margin-bottom: 34px;
+    }
+
+    .logout-modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .cancel-logout-btn,
+    .confirm-logout-btn {
+        width: 100%;
+        min-height: 53px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 14px;
+
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 750;
+
+        cursor: pointer;
+        transition: all .25s ease;
+    }
+
+    .cancel-logout-btn {
+        background: #f0f2f7;
+        color: #475569;
+    }
+
+    .cancel-logout-btn:hover {
+        background: #e4e8f0;
+        transform: translateY(-2px);
+    }
+
+    .confirm-logout-btn {
+        background: linear-gradient(135deg, #5145ed, #8044ed);
+
+        color: #ffffff;
+
+        box-shadow: 0 7px 17px rgba(81,69,237,.22);
+    }
+
+    .confirm-logout-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(81,69,237,.32);
+    }
+
+
+    /* ================= TABLET ================= */
+
+    @media (max-width: 1100px) {
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            max-width: 250px;
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 30px 22px;
+        }
+
+    }
+
+
+    /* ================= SMALL TABLET ================= */
+
+    @media (max-width: 750px) {
+
+        .sidebar {
+            width: 225px;
+            min-width: 225px;
+            max-width: 225px;
+
+            padding: 23px 12px;
+        }
+
+        .sidebar ul li a {
+            font-size: 13px;
+        }
+
+        .content {
+            margin-left: 225px;
+            padding: 25px 17px;
+        }
+
+        .welcome-header h1 {
+            font-size: 23px;
+        }
+
+    }
+
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 550px) {
+
+        .navbar {
+            height: 76px;
+            min-height: 76px;
+            padding: 10px 14px;
+        }
+
+        .brand {
+            gap: 9px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+        }
+
+        .brand-logo svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-text h2 {
+            font-size: 16px;
+        }
+
+        .brand-text p {
+            font-size: 9px;
+        }
+
+        .logout-btn {
+            padding: 11px 13px;
+            font-size: 12px;
+            gap: 5px;
+            border-radius: 10px;
+        }
+
+        .logout-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+
+        /* MOBILE LAYOUT */
+
+        .container {
+            margin-top: 76px;
+            flex-direction: column;
+        }
+
+        .sidebar {
+            position: relative;
+            top: auto;
+            left: auto;
+
+            width: 100%;
+            min-width: 100%;
+            max-width: 100%;
+
+            height: auto;
+            max-height: 290px;
+
+            padding: 19px 13px;
+
+            border-right: none;
+            border-bottom: 1px solid #e7eaf1;
+
+            overflow-y: auto;
+        }
+
+        .sidebar ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .sidebar ul li {
+            min-height: 49px;
+        }
+
+        .sidebar ul li a {
+            min-height: 49px;
+            padding: 6px;
+            gap: 7px;
+
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 17px;
+            border-radius: 9px;
+        }
+
+        .sidebar h3 {
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar-divider {
+            margin: 16px 0;
+        }
+
+        .sidebar-footer {
+            display: none;
+        }
+
+
+        /* MOBILE CONTENT */
+
+        .content {
+            width: 100%;
+            margin-left: 0;
+
+            padding: 23px 13px;
+
+            min-height: calc(100vh - 76px);
+        }
+
+        .welcome-header h1 {
+            font-size: 21px;
+        }
+
+        .welcome-header p {
+            font-size: 12px;
+        }
+
+        .page-title h2 {
+            font-size: 19px;
+        }
+
+        .page-title span {
+            font-size: 11px;
+        }
+
+        .table-card {
+            padding: 12px;
+            border-radius: 13px;
+        }
+
+        table {
+            min-width: 900px;
+        }
+
+        th {
+            padding: 13px 10px;
+            font-size: 11px;
+        }
+
+        td {
+            padding: 13px 10px;
+            font-size: 12px;
+        }
+
+
+        /* MOBILE LOGOUT POPUP */
+
+        .logout-modal {
+            max-width: 100%;
+            padding: 32px 20px 25px;
+            border-radius: 23px;
+        }
+
+        .logout-modal-icon {
+            width: 68px;
+            height: 68px;
+            margin-bottom: 20px;
+        }
+
+        .logout-modal-icon svg {
+            width: 35px;
+            height: 35px;
+        }
+
+        .logout-modal h2 {
+            font-size: 23px;
+        }
+
+        .logout-modal p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .logout-modal-actions {
+            gap: 9px;
+        }
+
+        .cancel-logout-btn,
+        .confirm-logout-btn {
+            min-height: 48px;
+            font-size: 12px;
+            border-radius: 11px;
+        }
+
+    }
+
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 350px) {
+
+        .brand-text h2 {
+            font-size: 13px;
+        }
+
+        .brand-logo {
+            width: 37px;
+            height: 37px;
+        }
+
+        .logout-btn {
+            padding: 9px;
+            font-size: 10px;
+        }
+
+        .sidebar ul li a {
+            font-size: 10px;
+        }
+
+        .welcome-header h1 {
+            font-size: 19px;
+        }
+
+        .logout-modal-actions {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    /* ================= LARGE DESKTOP ================= */
+
+    @media (min-width: 1500px) {
+
+        .sidebar {
+            width: 300px;
+            min-width: 300px;
+            max-width: 300px;
+        }
+
+        .content {
+            margin-left: 300px;
+            padding: 45px 50px;
+        }
+
+    }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+
+    <a href="{% url 'student_dashboard' %}" class="brand">
+
+        <div class="brand-logo">
+
+            <svg viewBox="0 0 24 24" fill="none">
+
+                <path d="M2 9L12 4L22 9L12 14L2 9Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"/>
+
+                <path d="M6 11V16C9.5 19 14.5 19 18 16V11"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <path d="M22 9V15"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <div class="brand-text">
+
+            <h2>Student<span>Assign</span></h2>
+
+            <p>Academic Portal</p>
+
+        </div>
+
+    </a>
+
+
+    <!-- LOGOUT BUTTON -->
+
+    <button type="button"
+            class="logout-btn"
+            id="logoutTrigger">
+
+        <svg viewBox="0 0 24 24" fill="none">
+
+            <path d="M10 17L15 12L10 7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <path d="M15 12H3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+        Logout
+
+    </button>
+
+</header>
+
+
+
+<!-- ================= MAIN LAYOUT ================= -->
+
+<div class="container">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <h3>MAIN MENU</h3>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'student_dashboard' %}">
+                    <span class="menu-icon">▦</span>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'assignment_list' %}">
+                    <span class="menu-icon">▤</span>
+                    Assignments
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="{% url 'submitted_assignments' %}">
+                    <span class="menu-icon">☑</span>
+                    Submitted Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_results' %}">
+                    <span class="menu-icon">▥</span>
+                    My Results
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'quiz_list' %}">
+                    <span class="menu-icon">▧</span>
+                    Online Quiz
+                </a>
+            </li>
+
+        </ul>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <h3>ACCOUNT</h3>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'student_profile' %}">
+                    <span class="menu-icon">♙</span>
+                    Profile
+                </a>
+            </li>
+
+        </ul>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-icon">✦</div>
+
+            <div>
+
+                <strong>StudentAssign</strong>
+
+                <span>Academic Portal</span>
+
+            </div>
+
+        </div>
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="content">
+
+
+
+
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <div>
+
+                <h2>Submitted Assignments</h2>
+
+                <p>View your submitted academic work and evaluation details.</p>
+
+            </div>
+
+            <span>Student Submissions</span>
+
+        </div>
+
+
+
+        <!-- SUBMITTED ASSIGNMENTS TABLE -->
+
+        <div class="table-card">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Subject</th>
+
+                        <th>Title</th>
+
+                        <th>Submitted File</th>
+
+                        <th>Comment</th>
+
+                        <th>Marks</th>
+
+                        <th>Feedback</th>
+
+                        <th>Status</th>
+
+                        <th>Submitted Date</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for submission in submissions %}
+
+                    <tr>
+
+                        <!-- Subject -->
+                        <td>
+                            {% if submission.assignment %}
+                                {{ submission.assignment.subject|default:"N/A" }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <!-- Title -->
+                        <td>
+                            {% if submission.assignment %}
+                                {{ submission.assignment.title|default:"N/A" }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <!-- View File -->
+                        <td>
+                            {% if submission.submission_file %}
+                                <a
+                                    href="{{ submission.submission_file.url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="file-btn"
+                                >
+                                    View File
+                                </a>
+                            {% else %}
+                                <span style="color:#94a3b8; font-size:12px;">No File</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Comment -->
+                        <td>
+                            {{ submission.comment|default:"-" }}
+                        </td>
+
+                        <!-- Marks -->
+                        <td>
+                            {% if submission.marks %}
+                                <span class="marks">
+                                    {{ submission.marks }}
+                                </span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <!-- Feedback -->
+                        <td>
+                            {% if submission.feedback %}
+                                <span class="feedback">
+                                    {{ submission.feedback }}
+                                </span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <!-- Status -->
+                        <td>
+                            {% if submission.status %}
+                                <span class="status">
+                                    {{ submission.status }}
+                                </span>
+                            {% else %}
+                                <span style="color:#94a3b8; font-size:12px;">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Submitted Date -->
+                        <td>
+                            {{ submission.submitted_at|default:"-" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="8" class="empty">
+
+                            No assignments submitted yet.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= LOGOUT CONFIRMATION POPUP ================= -->
+
+<div class="logout-modal-overlay"
+     id="logoutModal"
+     aria-hidden="true">
+
+    <div class="logout-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="logoutTitle"
+         aria-describedby="logoutDescription">
+
+
+        <div class="logout-modal-icon">
+
+            <svg viewBox="0 0 24 24" fill="none">
+
+                <path d="M10 17L15 12L10 7"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M15 12H3"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+
+        <h2 id="logoutTitle">
+            Confirm Logout
+        </h2>
+
+
+        <p id="logoutDescription">
+
+            Are you sure you want to logout from your account?
+
+            You will need to login again to access your dashboard.
+
+        </p>
+
+
+        <div class="logout-modal-actions">
+
+            <button type="button"
+                    class="cancel-logout-btn"
+                    id="cancelLogout">
+
+                Cancel
+
+            </button>
+
+
+            <a href="{% url 'logout' %}"
+               class="confirm-logout-btn">
+
+                Yes, Logout
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const logoutTrigger = document.getElementById("logoutTrigger");
+
+    const logoutModal = document.getElementById("logoutModal");
+
+    const cancelLogout = document.getElementById("cancelLogout");
+
+
+    /* OPEN LOGOUT POPUP */
+
+    logoutTrigger.addEventListener("click", function () {
+
+        logoutModal.classList.add("show");
+
+        logoutModal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        cancelLogout.focus();
+
+    });
+
+
+    /* CLOSE POPUP */
+
+    function closeLogoutPopup() {
+
+        logoutModal.classList.remove("show");
+
+        logoutModal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        logoutTrigger.focus();
+
+    }
+
+
+    /* CANCEL BUTTON */
+
+    cancelLogout.addEventListener("click", function () {
+
+        closeLogoutPopup();
+
+    });
+
+
+    /* CLICK OUTSIDE POPUP */
+
+    logoutModal.addEventListener("click", function (event) {
+
+        if (event.target === logoutModal) {
+
+            closeLogoutPopup();
+
+        }
+
+    });
+
+
+    /* ESCAPE KEY */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+
+            event.key === "Escape" &&
+
+            logoutModal.classList.contains("show")
+
+        ) {
+
+            closeLogoutPopup();
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+
+Student Submissions
+
+</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 30px 0;
+    font-size: 36px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+/* Table Card */
+
+.table-card {
+    width: 100%;
+    background: white;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Table */
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 17px 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+    color: #374151;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+/* Download Button */
+
+td a[href*="submission_file"] {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+td a[href*="submission_file"]:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Give Marks Button */
+
+td a[href*="give_marks"] {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #16a34a;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+td a[href*="give_marks"]:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+/* Empty Message */
+
+td[colspan="6"] {
+    text-align: center;
+    padding: 40px;
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .table-card {
+        overflow-x: auto;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+Student Submitted Assignments
+
+</h1>
+
+<div class="table-card">
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Student</th>
+
+<th>Assignment</th>
+
+<th>Comment</th>
+
+<th>File</th>
+
+<th>Submitted At</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for submission in submissions %}
+
+<tr>
+
+<td>
+
+{{ submission.student.username }}
+
+</td>
+
+<td>
+
+{{ submission.assignment.title }}
+
+</td>
+
+<td>
+
+{{ submission.comment }}
+
+</td>
+
+<td>
+
+<a href="{{ submission.submission_file.url }}">
+
+Download
+
+</a>
+
+</td>
+
+<td>
+
+{{ submission.submitted_at }}
+
+</td>
+
+<td>
+
+<a href="{% url 'give_marks' submission.id %}">
+    Give Marks
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6">
+
+No Submission Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+{% extends "quiz_base.html" %}
+{% block title %}Online Quizzes{% endblock %}
+{% block content %}
+<div class="wrap">
+<div class="hero"><h1>📝 Online Quizzes</h1><p class="muted">Choose a quiz, submit your MCQ answers, and get your score instantly.</p></div>
+<div class="grid">
+{% for quiz in quizzes %}
+<div class="quiz-card">
+<span class="badge">{{ quiz.subject }}</span><h3>{{ quiz.title }}</h3>
+<p class="muted">{{ quiz.description|default:"No description provided." }}</p>
+<p><strong>{{ quiz.questions.count }}</strong> questions · <strong>{{ quiz.total_marks }}</strong> marks · Teacher: {{ quiz.teacher.get_full_name|default:quiz.teacher.username }}</p>
+{% if quiz.student_attempt %}
+  <div class="actions"><a class="btn btn-success" href="{% url 'quiz_result' quiz.student_attempt.id %}">View Result</a></div>
+{% else %}
+  <div class="actions"><a class="btn" href="{% url 'take_quiz' quiz.id %}">Start Quiz</a></div>
+{% endif %}
+</div>
+{% empty %}<div class="card empty">No online quizzes are available right now.</div>{% endfor %}
+</div></div>
+{% endblock %}

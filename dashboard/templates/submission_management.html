@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Submission Management</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+
+        .header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 18px;
+            background-color: #212529;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background-color: #000;
+        }
+
+        .total-box {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .file-btn {
+            background-color: #198754;
+            color: white;
+            padding: 7px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .file-btn:hover {
+            background-color: #157347;
+        }
+
+        .not-marked {
+            color: #dc3545;
+        }
+
+        .marked {
+            color: #198754;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- Header -->
+
+<div class="header">
+
+    <h1>Submission Management</h1>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- Back Button -->
+
+    <a
+        href="{% url 'admin_dashboard' %}"
+        class="back-btn">
+
+        ← Back to Dashboard
+
+    </a>
+
+
+    <!-- Total Submissions -->
+
+    <div class="total-box">
+
+        <h2>
+
+            Total Submissions :
+            {{ total_submissions }}
+
+        </h2>
+
+    </div>
+
+
+    <!-- Submission Table -->
+
+    <table>
+
+        <tr>
+
+            <th>Student</th>
+
+            <th>Assignment</th>
+
+            <th>Submitted At</th>
+
+            <th>File</th>
+
+            <th>Comment</th>
+
+            <th>Marks</th>
+
+            <th>Feedback</th>
+
+        </tr>
+
+
+        {% for submission in submissions %}
+
+        <tr>
+
+
+            <!-- Student -->
+
+            <td>
+
+                {{ submission.student.username }}
+
+            </td>
+
+
+            <!-- Assignment -->
+
+            <td>
+
+                {{ submission.assignment.title }}
+
+            </td>
+
+
+            <!-- Submitted Date -->
+
+            <td>
+
+                {{ submission.submitted_at|date:"d M Y, h:i A" }}
+
+            </td>
+
+
+            <!-- File -->
+
+            <td>
+
+                {% if submission.submission_file %}
+
+                    <a
+                        href="{{ submission.submission_file.url }}"
+                        target="_blank"
+                        class="file-btn">
+
+                        View File
+
+                    </a>
+
+                {% else %}
+
+                    No File
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- Comment -->
+
+            <td>
+
+                {% if submission.comment %}
+
+                    {{ submission.comment }}
+
+                {% else %}
+
+                    No Comment
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- Marks -->
+
+            <td>
+
+                {% if submission.marks != None %}
+
+                    <span class="marked">
+
+                        {{ submission.marks }}
+
+                    </span>
+
+                {% else %}
+
+                    <span class="not-marked">
+
+                        Not Marked
+
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- Feedback -->
+
+            <td>
+
+                {% if submission.feedback %}
+
+                    {{ submission.feedback }}
+
+                {% else %}
+
+                    No Feedback
+
+                {% endif %}
+
+            </td>
+
+
+        </tr>
+
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="7">
+
+                No Submission Found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+
+
+</div>
+
+</body>
+
+</html>
+

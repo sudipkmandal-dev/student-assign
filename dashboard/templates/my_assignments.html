@@ -1,0 +1,2846 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Assignments | StudentAssign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ================= GLOBAL ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+
+            font-family: 'Inter', sans-serif;
+
+            background: #f4f6fb;
+            color: #1e293b;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .navbar {
+            width: 100%;
+            height: 92px;
+            min-height: 92px;
+
+            padding: 15px 5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #ffffff;
+            border: 1px solid #e9edf5;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            z-index: 1000;
+
+            box-shadow: 0 3px 15px rgba(31,41,75,.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(135deg, #5145ed, #8038ed);
+
+            border-radius: 19px;
+
+            box-shadow: 0 8px 20px rgba(91,65,235,.22);
+        }
+
+        .brand-logo svg {
+            width: 33px;
+            height: 33px;
+            color: white;
+        }
+
+        .brand-text h2 {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            color: #42158f;
+        }
+
+        .brand-text h2 span {
+            color: #5545f5;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            font-weight: 600;
+            color: #8992a8;
+            margin-top: 4px;
+        }
+
+
+        /* ================= HEADER LOGOUT ================= */
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            padding: 12px 21px;
+
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+
+            color: #e11d48;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: all .25s ease;
+        }
+
+        .header-logout:hover {
+            background: #e11d48;
+            color: #ffffff;
+            border-color: #e11d48;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 7px 17px rgba(225,29,72,.18);
+        }
+
+        .header-logout svg {
+            width: 18px;
+            height: 18px;
+        }
+
+
+        /* ================= MAIN LAYOUT ================= */
+
+        .container {
+            display: flex;
+            align-items: stretch;
+
+            width: 100%;
+            min-height: calc(100vh - 92px);
+
+            margin-top: 92px;
+        }
+
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 285px;
+            min-width: 285px;
+            max-width: 285px;
+
+            height: calc(100vh - 92px);
+
+            padding: 28px 17px 20px;
+
+            background: #ffffff;
+            border-right: 1px solid #e7eaf1;
+
+            display: flex;
+            flex-direction: column;
+
+            flex-shrink: 0;
+
+            position: fixed;
+            top: 92px;
+            left: 0;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            z-index: 500;
+
+            scrollbar-width: thin;
+            scrollbar-color: #c9cde0 transparent;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #c9cde0;
+            border-radius: 10px;
+        }
+
+        .sidebar h3 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            padding: 0 12px;
+            margin: 4px 0 20px;
+
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+
+            color: #64748b;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar h3::before {
+            content: "";
+
+            width: 5px;
+            height: 21px;
+
+            background: #6554ed;
+
+            border-radius: 5px;
+        }
+
+
+        /* ================= SIDEBAR MENU ================= */
+
+        .sidebar ul {
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 9px;
+
+            width: 100%;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar ul li {
+            width: 100%;
+            min-height: 58px;
+
+            border: 1px solid transparent;
+            border-radius: 13px;
+
+            transition: all .25s ease;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            width: 100%;
+            min-height: 58px;
+
+            padding: 10px 12px;
+
+            color: #26354b;
+
+            font-size: 14px;
+            font-weight: 650;
+
+            border-radius: 13px;
+
+            transition: all .25s ease;
+        }
+
+        .menu-icon {
+            width: 39px;
+            height: 39px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #f0f2f8;
+
+            border-radius: 11px;
+
+            color: #64748b;
+            font-size: 21px;
+
+            transition: .25s ease;
+        }
+
+        .sidebar ul li:hover {
+            background: #f0edff;
+            border-color: #ded8ff;
+
+            box-shadow: 0 5px 15px rgba(81,69,237,.10);
+
+            transform: translateX(3px);
+        }
+
+        .sidebar ul li:hover a {
+            color: #5545ed;
+        }
+
+        .sidebar ul li:hover .menu-icon {
+            background: #e3deff;
+            color: #5545ed;
+        }
+
+        .sidebar ul li.active {
+            background: #efedff;
+            border-color: #ded8ff;
+
+            box-shadow: 0 5px 14px rgba(81,69,237,.09);
+        }
+
+        .sidebar ul li.active a {
+            color: #5545ed;
+        }
+
+        .sidebar ul li.active .menu-icon {
+            background: #6251ed;
+            color: #ffffff;
+        }
+
+
+        /* ================= SIDEBAR DIVIDER ================= */
+
+        .sidebar-divider {
+            width: 100%;
+            height: 1px;
+
+            background: #e3e8f1;
+
+            margin: 23px 0;
+
+            flex-shrink: 0;
+        }
+
+
+        /* ================= SIDEBAR FOOTER ================= */
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 15px 12px;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            background: #f7f6ff;
+            border: 1px solid #e7e3ff;
+
+            border-radius: 13px;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(135deg, #6251ed, #9060ee);
+
+            border-radius: 11px;
+
+            color: white;
+            font-size: 22px;
+        }
+
+        .sidebar-footer strong {
+            display: block;
+            font-size: 13px;
+            color: #263248;
+        }
+
+        .sidebar-footer span {
+            display: block;
+            font-size: 11px;
+            color: #8993a9;
+            margin-top: 4px;
+        }
+
+
+        /* ================= MAIN CONTENT ================= */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+
+            margin-left: 285px;
+
+            padding: 38px 35px 40px;
+
+            background:
+                radial-gradient(
+                    circle at 95% 5%,
+                    rgba(112,91,255,.08),
+                    transparent 30%
+                ),
+                #f5f7fc;
+
+            min-height: calc(100vh - 92px);
+        }
+
+
+        /* ================= TOP BAR ================= */
+
+        .dashboard-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .dashboard-date {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .dashboard-date strong {
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .dashboard-date span {
+            font-size: 12px;
+            color: #8992a8;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .utility-btn {
+            border: 1px solid #e1e5ef;
+
+            background: #ffffff;
+            color: #475569;
+
+            padding: 10px 14px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: .2s ease;
+        }
+
+        .utility-btn:hover {
+            color: #5545ed;
+            border-color: #cfc7ff;
+            background: #f6f4ff;
+        }
+
+
+        /* ================= PAGE HEADER ================= */
+
+        .welcome-card {
+            background: #ffffff;
+
+            padding: 28px;
+
+            border: 1px solid #e9edf5;
+            border-radius: 16px;
+
+            box-shadow: 0 7px 22px rgba(31,41,75,.04);
+
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h1 {
+            color: #6049ed;
+
+            font-size: 25px;
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            color: #64748b;
+
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+
+        /* ================= STATISTICS ================= */
+
+        .cards {
+            display: grid;
+
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+
+            gap: 19px;
+
+            margin-bottom: 25px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+
+            background: #ffffff;
+
+            padding: 23px;
+
+            border: 1px solid #e9edf5;
+            border-radius: 16px;
+
+            box-shadow: 0 7px 22px rgba(31,41,75,.04);
+
+            transition: all .25s ease;
+        }
+
+        .card::after {
+            content: "";
+
+            position: absolute;
+
+            right: -25px;
+            top: -25px;
+
+            width: 85px;
+            height: 85px;
+
+            background: rgba(96,73,237,.06);
+
+            border-radius: 50%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+
+            border-color: #d8d1ff;
+
+            box-shadow: 0 13px 28px rgba(81,69,237,.11);
+        }
+
+        .card h3 {
+            color: #6c757d;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 13px;
+        }
+
+        .card p {
+            font-size: 29px;
+            font-weight: 800;
+
+            color: #6049ed;
+        }
+
+        .card-label {
+            display: block;
+
+            margin-top: 9px;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+
+        /* ================= SECTION ================= */
+
+        .section {
+            background: #ffffff;
+
+            padding: 27px;
+
+            border: 1px solid #e9edf5;
+            border-radius: 16px;
+
+            box-shadow: 0 7px 22px rgba(31,41,75,.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            color: #263248;
+
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .total-badge {
+            padding: 8px 13px;
+
+            background: #f1efff;
+            border: 1px solid #e5e0ff;
+
+            border-radius: 20px;
+
+            color: #6049ed;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        /* ================= TOOLBAR ================= */
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 12px 15px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+
+            background: #fbfcff;
+
+            color: #334155;
+            font-size: 13px;
+
+            outline: none;
+
+            transition: .2s;
+        }
+
+        .search-box input:focus {
+            border-color: #8171f1;
+
+            box-shadow: 0 0 0 3px rgba(99,81,237,.10);
+        }
+
+        .toolbar select {
+            padding: 12px 13px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            color: #475569;
+            font-size: 12px;
+
+            outline: none;
+            cursor: pointer;
+        }
+
+        .toolbar-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tool-btn {
+            padding: 12px 14px;
+
+            border: none;
+            border-radius: 9px;
+
+            color: #ffffff;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .export-btn {
+            background: #16a34a;
+        }
+
+        .export-btn:hover {
+            background: #15803d;
+        }
+
+        .print-btn {
+            background: #475569;
+        }
+
+        .print-btn:hover {
+            background: #334155;
+        }
+
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+
+            border: 1px solid #edf0f5;
+            border-radius: 11px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f2f0ff;
+        }
+
+        th {
+            padding: 16px;
+
+            color: #5145ed;
+
+            text-align: left;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            color: #475569;
+            font-size: 13px;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #faf9ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        /* ================= STATUS BADGES ================= */
+
+        .status-badge {
+            display: inline-block;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .status-upcoming {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .status-today {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-overdue {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+
+        /* ================= ACTION BUTTONS ================= */
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 9px 13px;
+
+            border: none;
+            border-radius: 8px;
+
+            color: #ffffff;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition: .2s;
+        }
+
+        .edit-btn {
+            background: #5145ed;
+        }
+
+        .edit-btn:hover {
+            background: #4034d2;
+            transform: translateY(-2px);
+        }
+
+        .delete-btn {
+            background: #ef4444;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= EMPTY MESSAGE ================= */
+
+        .empty-message {
+            padding: 35px;
+
+            text-align: center;
+
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+
+        /* ================= PAGINATION ================= */
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin-top: 23px;
+        }
+
+        .pagination button {
+            min-width: 36px;
+
+            padding: 9px 12px;
+
+            border: 1px solid #e1e5ef;
+            border-radius: 8px;
+
+            background: #ffffff;
+            color: #475569;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            border-color: #8171f1;
+            color: #5545ed;
+        }
+
+        .pagination button.active {
+            background: #6049ed;
+            color: #ffffff;
+            border-color: #6049ed;
+        }
+
+        .pagination button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .pagination-info {
+            margin-top: 12px;
+
+            text-align: center;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+
+        /* ================= MODALS ================= */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 18px;
+
+            background: rgba(15,23,42,.58);
+            backdrop-filter: blur(5px);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: .25s ease;
+
+            z-index: 5000;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 420px;
+
+            padding: 30px 25px;
+
+            background: #ffffff;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            box-shadow: 0 25px 70px rgba(15,23,42,.25);
+
+            transform: translateY(20px) scale(.97);
+
+            transition: .25s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-icon {
+            width: 62px;
+            height: 62px;
+
+            margin: 0 auto 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff1f2;
+            border-radius: 18px;
+
+            color: #e11d48;
+            font-size: 27px;
+        }
+
+        .modal-box h2 {
+            color: #1e293b;
+
+            font-size: 21px;
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: #64748b;
+
+            font-size: 13px;
+            line-height: 1.7;
+
+            margin-bottom: 23px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 11px;
+        }
+
+        .modal-btn {
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+            border-radius: 9px;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            transition: .2s;
+        }
+
+        .cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .cancel-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .confirm-btn {
+            background: #e11d48;
+            color: #ffffff;
+        }
+
+        .confirm-btn:hover {
+            background: #be123c;
+        }
+
+
+        /* ================= TOAST ================= */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            padding: 14px 20px;
+
+            background: #1e293b;
+            color: #ffffff;
+
+            border-radius: 11px;
+
+            box-shadow: 0 10px 30px rgba(15,23,42,.20);
+
+            font-size: 12px;
+            font-weight: 600;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(15px);
+
+            transition: .3s ease;
+
+            z-index: 6000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+
+        /* ================= SCROLL TO TOP ================= */
+
+        .scroll-top {
+            position: fixed;
+
+            right: 24px;
+            bottom: 85px;
+
+            width: 43px;
+            height: 43px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: #6049ed;
+            color: white;
+
+            font-size: 21px;
+
+            box-shadow: 0 6px 18px rgba(96,73,237,.25);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(10px);
+
+            transition: .25s ease;
+
+            z-index: 900;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+
+        /* ================= TABLET ================= */
+
+        @media (max-width: 1100px) {
+
+            .sidebar {
+                width: 250px;
+                min-width: 250px;
+                max-width: 250px;
+            }
+
+            .main-content {
+                margin-left: 250px;
+                padding: 30px 22px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* ================= SMALL TABLET ================= */
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 225px;
+                min-width: 225px;
+                max-width: 225px;
+
+                padding: 23px 12px;
+            }
+
+            .sidebar ul li a {
+                font-size: 12px;
+            }
+
+            .main-content {
+                margin-left: 225px;
+                padding: 25px 17px;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                height: 76px;
+                min-height: 76px;
+
+                padding: 10px 14px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand-logo {
+                width: 43px;
+                height: 43px;
+
+                border-radius: 12px;
+            }
+
+            .brand-logo svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-text p {
+                font-size: 9px;
+            }
+
+            .header-logout {
+                padding: 10px 12px;
+                gap: 5px;
+
+                font-size: 11px;
+                border-radius: 9px;
+            }
+
+            .header-logout svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .container {
+                margin-top: 76px;
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+
+                top: auto;
+                left: auto;
+
+                width: 100%;
+                min-width: 100%;
+                max-width: 100%;
+
+                height: auto;
+                max-height: 290px;
+
+                padding: 19px 13px;
+
+                border-right: none;
+                border-bottom: 1px solid #e7eaf1;
+
+                overflow-y: auto;
+
+                align-self: stretch;
+            }
+
+            .sidebar ul {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                gap: 8px;
+            }
+
+            .sidebar ul li {
+                min-height: 49px;
+            }
+
+            .sidebar ul li a {
+                min-height: 49px;
+
+                padding: 6px;
+                gap: 7px;
+
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            .menu-icon {
+                width: 32px;
+                height: 32px;
+
+                font-size: 17px;
+                border-radius: 9px;
+            }
+
+            .sidebar h3 {
+                font-size: 12px;
+                margin-bottom: 13px;
+            }
+
+            .sidebar-divider {
+                margin: 16px 0;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main-content {
+                width: 100%;
+
+                margin-left: 0;
+
+                min-height: calc(100vh - 76px);
+
+                padding: 23px 13px 30px;
+            }
+
+            .dashboard-topbar {
+                align-items: flex-start;
+            }
+
+            .topbar-actions {
+                width: 100%;
+            }
+
+            .utility-btn {
+                flex: 1;
+            }
+
+            .welcome-card {
+                padding: 21px 17px;
+            }
+
+            .welcome-card h1 {
+                font-size: 21px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .card h3 {
+                font-size: 11px;
+            }
+
+            .card p {
+                font-size: 24px;
+            }
+
+            .card-label {
+                font-size: 10px;
+            }
+
+            .section {
+                padding: 21px 15px;
+            }
+
+            .section-header h2 {
+                font-size: 18px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .toolbar select {
+                width: 100%;
+            }
+
+            .toolbar-buttons {
+                width: 100%;
+            }
+
+            .tool-btn {
+                flex: 1;
+            }
+
+            .toast {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+                text-align: center;
+            }
+
+        }
+
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media (max-width: 350px) {
+
+            .brand-text h2 {
+                font-size: 13px;
+            }
+
+            .brand-logo {
+                width: 37px;
+                height: 37px;
+            }
+
+            .header-logout {
+                padding: 8px;
+                font-size: 10px;
+            }
+
+            .sidebar ul li a {
+                font-size: 10px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+        }
+
+
+        /* ================= PRINT ================= */
+
+        @media print {
+
+            .navbar,
+            .sidebar,
+            .dashboard-topbar,
+            .toolbar,
+            .pagination,
+            .pagination-info,
+            .action-column,
+            .total-badge,
+            .scroll-top,
+            .toast {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff;
+            }
+
+            .container {
+                display: block;
+                margin: 0;
+            }
+
+            .main-content {
+                margin: 0;
+                padding: 0;
+                background: #ffffff;
+            }
+
+            .welcome-card {
+                box-shadow: none;
+            }
+
+            .cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .section {
+                box-shadow: none;
+            }
+
+            table {
+                min-width: 100%;
+            }
+
+        }
+
+
+        /* ================= REDUCED MOTION ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+
+    <a href="{% url 'teacher_dashboard' %}" class="brand">
+
+        <div class="brand-logo">
+
+            <svg viewBox="0 0 24 24" fill="none">
+
+                <path d="M2 9L12 4L22 9L12 14L2 9Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"/>
+
+                <path d="M6 11V16C9.5 19 14.5 19 18 16V11"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <path d="M22 9V15"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <div class="brand-text">
+
+            <h2>Student<span>Assign</span></h2>
+
+            <p>Academic Portal</p>
+
+        </div>
+
+    </a>
+
+
+    <div class="header-actions">
+
+        <button
+            type="button"
+            class="header-logout"
+            id="openLogoutModal">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+
+            </svg>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= MAIN LAYOUT ================= -->
+
+<div class="container">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <h3>TEACHER MENU</h3>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'teacher_dashboard' %}">
+                    <span class="menu-icon">▦</span>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'create_assignment' %}">
+                    <span class="menu-icon">＋</span>
+                    Create Assignment
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="{% url 'my_assignments' %}" aria-current="page">
+                    <span class="menu-icon">▤</span>
+                    My Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'create_quiz' %}">
+                    <span class="menu-icon">▧</span>
+                    Create Online Quiz
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_quizzes' %}">
+                    <span class="menu-icon">▥</span>
+                    My Quizzes &amp; Results
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'teacher_submissions' %}">
+                    <span class="menu-icon">☑</span>
+                    Submitted Assignments
+                </a>
+            </li>
+
+        </ul>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <h3>ACCOUNT</h3>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'teacher_profile' %}">
+                    <span class="menu-icon">♙</span>
+                    Profile
+                </a>
+            </li>
+
+        </ul>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-icon">✦</div>
+
+            <div>
+                <strong>StudentAssign</strong>
+                <span>Academic Portal</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <div class="dashboard-topbar">
+
+            <div class="dashboard-date">
+
+                <strong id="currentDate">Loading date...</strong>
+
+                <span id="currentTime">Loading time...</span>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    type="button"
+                    class="utility-btn"
+                    onclick="window.print()">
+
+                    🖨 Print Assignments
+
+                </button>
+
+                <button
+                    type="button"
+                    class="utility-btn"
+                    onclick="window.location.reload()">
+
+                    ↻ Refresh Page
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="welcome-card">
+
+            <h1>My Assignments</h1>
+
+            <p>
+                Manage, search, filter and track all assignments created by you.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Assignments</h3>
+
+                <p id="totalCount">0</p>
+
+                <span class="card-label">
+                    Total created assignments
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Upcoming Assignments</h3>
+
+                <p id="upcomingCount">0</p>
+
+                <span class="card-label">
+                    Future due dates
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Overdue Assignments</h3>
+
+                <p id="overdueCount">0</p>
+
+                <span class="card-label">
+                    Past due dates
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Due Today</h3>
+
+                <p id="todayCount">0</p>
+
+                <span class="card-label">
+                    Assignments due today
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= ASSIGNMENT LIST ================= -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <h2>Assignment List</h2>
+
+                <span class="total-badge" id="visibleCount">
+                    0 Assignments
+                </span>
+
+            </div>
+
+
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search subject or assignment title..."
+                        aria-label="Search assignments">
+
+                </div>
+
+
+                <select id="statusFilter" aria-label="Filter by status">
+
+                    <option value="all">All Assignments</option>
+
+                    <option value="upcoming">Upcoming</option>
+
+                    <option value="today">Due Today</option>
+
+                    <option value="overdue">Overdue</option>
+
+                </select>
+
+
+                <select id="sortSelect" aria-label="Sort assignments">
+
+                    <option value="newest">Newest First</option>
+
+                    <option value="oldest">Oldest First</option>
+
+                    <option value="subject">Subject A-Z</option>
+
+                    <option value="title">Title A-Z</option>
+
+                    <option value="due_soon">Due Date: Earliest</option>
+
+                    <option value="due_later">Due Date: Latest</option>
+
+                </select>
+
+
+                <div class="toolbar-buttons">
+
+                    <button
+                        type="button"
+                        class="tool-btn export-btn"
+                        id="exportButton">
+
+                        ↓ Export CSV
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tool-btn print-btn"
+                        onclick="window.print()">
+
+                        Print
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table id="assignmentTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Subject</th>
+
+                            <th>Title</th>
+
+                            <th>Due Date</th>
+
+                            <th>Status</th>
+
+                            <th class="action-column">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="assignmentBody">
+
+                        {% for assignment in assignments %}
+
+                        <tr
+                            class="assignment-row"
+                            data-subject="{{ assignment.subject|escape }}"
+                            data-title="{{ assignment.title|escape }}"
+                            data-date="{{ assignment.due_date|date:'Y-m-d' }}"
+                            data-created="{{ assignment.id }}"
+                        >
+
+                            <td>{{ assignment.subject }}</td>
+
+                            <td>{{ assignment.title }}</td>
+
+                            <td>{{ assignment.due_date|date:"d M Y" }}</td>
+
+                            <td>
+                                <span class="status-badge"></span>
+                            </td>
+
+                            <td class="action-column">
+
+                                <div class="action-buttons">
+
+                                    <a
+                                        href="{% url 'edit_assignment' assignment.id %}"
+                                        class="edit-btn">
+
+                                        Edit
+
+                                    </a>
+
+                                    <button
+                                        type="button"
+                                        class="delete-btn"
+                                        data-delete-url="{% url 'delete_assignment' assignment.id %}">
+
+                                        Delete
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="5" class="empty-message">
+                                No assignments found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <div
+                id="noResults"
+                class="empty-message"
+                style="display:none;">
+
+                No matching assignments found.
+
+            </div>
+
+
+
+            <!-- PAGINATION -->
+
+            <div class="pagination" id="pagination"></div>
+
+            <div class="pagination-info" id="paginationInfo"></div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= LOGOUT MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="logoutOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="logoutTitle">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">⇥</div>
+
+        <h2 id="logoutTitle">Confirm Logout</h2>
+
+        <p>
+            Are you sure you want to logout from your Teacher Dashboard?
+            You will need to login again to access your account.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="modal-btn cancel-btn"
+                id="cancelLogout">
+
+                No, Stay
+
+            </button>
+
+            <a
+                href="{% url 'logout' %}"
+                class="modal-btn confirm-btn"
+                id="confirmLogout"
+                style="display:flex;align-items:center;justify-content:center;">
+
+                Yes, Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= DELETE MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="deleteOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="deleteTitle">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">!</div>
+
+        <h2 id="deleteTitle">Delete Assignment?</h2>
+
+        <p>
+            Are you sure you want to delete this assignment?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="modal-btn cancel-btn"
+                id="cancelDelete">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="modal-btn confirm-btn"
+                id="confirmDelete">
+
+                Yes, Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+<!-- ================= SCROLL TO TOP ================= -->
+
+<button
+    type="button"
+    class="scroll-top"
+    id="scrollTop"
+    aria-label="Scroll to top">
+
+    ↑
+
+</button>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* ================= ELEMENTS ================= */
+
+    const rows = Array.from(
+        document.querySelectorAll(".assignment-row")
+    );
+
+    const searchInput = document.getElementById("searchInput");
+
+    const statusFilter = document.getElementById("statusFilter");
+
+    const sortSelect = document.getElementById("sortSelect");
+
+    const assignmentBody = document.getElementById("assignmentBody");
+
+    const pagination = document.getElementById("pagination");
+
+    const paginationInfo = document.getElementById("paginationInfo");
+
+    const noResults = document.getElementById("noResults");
+
+    const visibleCount = document.getElementById("visibleCount");
+
+    const itemsPerPage = 5;
+
+    let currentPage = 1;
+
+    let filteredRows = [];
+
+    let selectedDeleteUrl = null;
+
+
+    /* ================= TOAST ================= */
+
+    const toast = document.getElementById("toast");
+
+    let toastTimeout;
+
+    function showToast(message) {
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 2500);
+
+    }
+
+
+    /* ================= LIVE DATE AND TIME ================= */
+
+    function updateDateTime() {
+
+        const now = new Date();
+
+        document.getElementById("currentDate").textContent =
+            now.toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        document.getElementById("currentTime").textContent =
+            now.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+    }
+
+    updateDateTime();
+
+    setInterval(updateDateTime, 1000);
+
+
+    /* ================= DATE HELPERS ================= */
+
+    function getToday() {
+
+        const today = new Date();
+
+        today.setHours(0, 0, 0, 0);
+
+        return today;
+
+    }
+
+
+    function getAssignmentDate(row) {
+
+        const dateValue = row.dataset.date;
+
+        if (!dateValue) {
+            return null;
+        }
+
+        const date = new Date(dateValue + "T00:00:00");
+
+        if (isNaN(date.getTime())) {
+            return null;
+        }
+
+        return date;
+
+    }
+
+
+    /* ================= STATUS ================= */
+
+    function getStatus(row) {
+
+        const dueDate = getAssignmentDate(row);
+
+        if (!dueDate) {
+            return "upcoming";
+        }
+
+        const today = getToday();
+
+        if (dueDate.getTime() < today.getTime()) {
+            return "overdue";
+        }
+
+        if (dueDate.getTime() === today.getTime()) {
+            return "today";
+        }
+
+        return "upcoming";
+
+    }
+
+
+    function updateStatusBadges() {
+
+        let upcoming = 0;
+
+        let overdue = 0;
+
+        let today = 0;
+
+
+        rows.forEach(function (row) {
+
+            const status = getStatus(row);
+
+            const badge = row.querySelector(".status-badge");
+
+            badge.className = "status-badge";
+
+
+            if (status === "overdue") {
+
+                badge.textContent = "Overdue";
+
+                badge.classList.add("status-overdue");
+
+                overdue++;
+
+            }
+
+            else if (status === "today") {
+
+                badge.textContent = "Due Today";
+
+                badge.classList.add("status-today");
+
+                today++;
+
+            }
+
+            else {
+
+                badge.textContent = "Upcoming";
+
+                badge.classList.add("status-upcoming");
+
+                upcoming++;
+
+            }
+
+        });
+
+
+        document.getElementById("totalCount").textContent = rows.length;
+
+        document.getElementById("upcomingCount").textContent = upcoming;
+
+        document.getElementById("overdueCount").textContent = overdue;
+
+        document.getElementById("todayCount").textContent = today;
+
+    }
+
+
+    /* ================= FILTER ================= */
+
+    function filterAssignments() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+
+        const selectedStatus = statusFilter.value;
+
+
+        filteredRows = rows.filter(function (row) {
+
+            const subject = row.dataset.subject.toLowerCase();
+
+            const title = row.dataset.title.toLowerCase();
+
+            const status = getStatus(row);
+
+
+            const matchesSearch =
+                subject.includes(searchText) ||
+                title.includes(searchText);
+
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                status === selectedStatus;
+
+
+            return matchesSearch && matchesStatus;
+
+        });
+
+
+        sortAssignments();
+
+    }
+
+
+    /* ================= SORT ================= */
+
+    function sortAssignments() {
+
+        const sortValue = sortSelect.value;
+
+
+        filteredRows.sort(function (a, b) {
+
+            const subjectA = a.dataset.subject.toLowerCase();
+
+            const subjectB = b.dataset.subject.toLowerCase();
+
+            const titleA = a.dataset.title.toLowerCase();
+
+            const titleB = b.dataset.title.toLowerCase();
+
+            const dateA = getAssignmentDate(a);
+
+            const dateB = getAssignmentDate(b);
+
+            const createdA = Number(a.dataset.created);
+
+            const createdB = Number(b.dataset.created);
+
+
+            if (sortValue === "subject") {
+                return subjectA.localeCompare(subjectB);
+            }
+
+            if (sortValue === "title") {
+                return titleA.localeCompare(titleB);
+            }
+
+            if (sortValue === "due_soon") {
+
+                return (dateA ? dateA.getTime() : Infinity) -
+                       (dateB ? dateB.getTime() : Infinity);
+
+            }
+
+            if (sortValue === "due_later") {
+
+                return (dateB ? dateB.getTime() : -Infinity) -
+                       (dateA ? dateA.getTime() : -Infinity);
+
+            }
+
+            if (sortValue === "oldest") {
+                return createdA - createdB;
+            }
+
+            return createdB - createdA;
+
+        });
+
+
+        currentPage = 1;
+
+        renderAssignments();
+
+    }
+
+
+    /* ================= PAGINATION ================= */
+
+    function renderAssignments() {
+
+        const totalItems = filteredRows.length;
+
+        const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+
+        rows.forEach(function (row) {
+
+            row.style.display = "none";
+
+        });
+
+
+        if (totalPages > 0 && currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+
+        const start = (currentPage - 1) * itemsPerPage;
+
+        const end = start + itemsPerPage;
+
+        const pageRows = filteredRows.slice(start, end);
+
+
+        pageRows.forEach(function (row) {
+
+            row.style.display = "";
+
+            assignmentBody.appendChild(row);
+
+        });
+
+
+        visibleCount.textContent =
+            totalItems + (totalItems === 1 ? " Assignment" : " Assignments");
+
+
+        noResults.style.display =
+            totalItems === 0 ? "block" : "none";
+
+
+        pagination.innerHTML = "";
+
+
+        if (totalItems === 0) {
+
+            paginationInfo.textContent = "";
+
+            return;
+
+        }
+
+
+        const previousButton = document.createElement("button");
+
+        previousButton.textContent = "Previous";
+
+        previousButton.disabled = currentPage === 1;
+
+        previousButton.onclick = function () {
+
+            if (currentPage > 1) {
+
+                currentPage--;
+
+                renderAssignments();
+
+            }
+
+        };
+
+        pagination.appendChild(previousButton);
+
+
+        for (let i = 1; i <= totalPages; i++) {
+
+            const pageButton = document.createElement("button");
+
+            pageButton.textContent = i;
+
+            if (i === currentPage) {
+                pageButton.classList.add("active");
+            }
+
+            pageButton.onclick = function () {
+
+                currentPage = i;
+
+                renderAssignments();
+
+            };
+
+            pagination.appendChild(pageButton);
+
+        }
+
+
+        const nextButton = document.createElement("button");
+
+        nextButton.textContent = "Next";
+
+        nextButton.disabled = currentPage === totalPages;
+
+        nextButton.onclick = function () {
+
+            if (currentPage < totalPages) {
+
+                currentPage++;
+
+                renderAssignments();
+
+            }
+
+        };
+
+        pagination.appendChild(nextButton);
+
+
+        paginationInfo.textContent =
+            "Showing " + (start + 1) +
+            " to " + Math.min(end, totalItems) +
+            " of " + totalItems + " assignments";
+
+    }
+
+
+    /* ================= CSV EXPORT ================= */
+
+    function exportCSV() {
+
+        if (filteredRows.length === 0) {
+
+            showToast("No assignments available to export.");
+
+            return;
+
+        }
+
+
+        const csvData = [
+
+            ["Subject", "Title", "Due Date", "Status"],
+
+            ...filteredRows.map(function (row) {
+
+                return [
+
+                    row.dataset.subject,
+
+                    row.dataset.title,
+
+                    row.dataset.date,
+
+                    getStatus(row)
+
+                ];
+
+            })
+
+        ];
+
+
+        const csvContent = csvData.map(function (row) {
+
+            return row.map(function (value) {
+
+                return '"' + String(value).replace(/"/g, '""') + '"';
+
+            }).join(",");
+
+        }).join("\r\n");
+
+
+        const blob = new Blob(
+
+            ["\uFEFF" + csvContent],
+
+            { type: "text/csv;charset=utf-8;" }
+
+        );
+
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download = "my_assignments.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showToast("CSV exported successfully.");
+
+    }
+
+
+    document.getElementById("exportButton")
+        .addEventListener("click", exportCSV);
+
+
+    /* ================= LOGOUT MODAL ================= */
+
+    const logoutOverlay = document.getElementById("logoutOverlay");
+
+    const openLogoutModal = document.getElementById("openLogoutModal");
+
+    const cancelLogout = document.getElementById("cancelLogout");
+
+    let previousFocus = null;
+
+
+    function showLogoutModal() {
+
+        previousFocus = document.activeElement;
+
+        logoutOverlay.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+        cancelLogout.focus();
+
+    }
+
+
+    function hideLogoutModal() {
+
+        logoutOverlay.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+
+    }
+
+
+    openLogoutModal.addEventListener("click", showLogoutModal);
+
+    cancelLogout.addEventListener("click", hideLogoutModal);
+
+
+    logoutOverlay.addEventListener("click", function (event) {
+
+        if (event.target === logoutOverlay) {
+            hideLogoutModal();
+        }
+
+    });
+
+
+    /* ================= DELETE MODAL ================= */
+
+    const deleteOverlay = document.getElementById("deleteOverlay");
+
+    const cancelDelete = document.getElementById("cancelDelete");
+
+    const confirmDelete = document.getElementById("confirmDelete");
+
+
+    function showDeleteModal(url) {
+
+        selectedDeleteUrl = url;
+
+        deleteOverlay.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+        cancelDelete.focus();
+
+    }
+
+
+    function hideDeleteModal() {
+
+        deleteOverlay.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+        selectedDeleteUrl = null;
+
+    }
+
+
+    document.querySelectorAll(".delete-btn").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            showDeleteModal(button.dataset.deleteUrl);
+
+        });
+
+    });
+
+
+    cancelDelete.addEventListener("click", hideDeleteModal);
+
+
+    deleteOverlay.addEventListener("click", function (event) {
+
+        if (event.target === deleteOverlay) {
+            hideDeleteModal();
+        }
+
+    });
+
+
+    confirmDelete.addEventListener("click", function () {
+
+        if (selectedDeleteUrl) {
+
+            window.location.href = selectedDeleteUrl;
+
+        }
+
+    });
+
+
+    /* ================= ESCAPE KEY ================= */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            if (logoutOverlay.classList.contains("show")) {
+                hideLogoutModal();
+            }
+
+            if (deleteOverlay.classList.contains("show")) {
+                hideDeleteModal();
+            }
+
+        }
+
+    });
+
+
+    /* ================= SEARCH EVENTS ================= */
+
+    searchInput.addEventListener("input", function () {
+
+        currentPage = 1;
+
+        filterAssignments();
+
+    });
+
+
+    statusFilter.addEventListener("change", function () {
+
+        currentPage = 1;
+
+        filterAssignments();
+
+    });
+
+
+    sortSelect.addEventListener("change", function () {
+
+        currentPage = 1;
+
+        filterAssignments();
+
+    });
+
+
+    /* ================= SCROLL TO TOP ================= */
+
+    const scrollTopButton = document.getElementById("scrollTop");
+
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 300) {
+
+            scrollTopButton.classList.add("show");
+
+        } else {
+
+            scrollTopButton.classList.remove("show");
+
+        }
+
+    });
+
+
+    scrollTopButton.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* ================= INITIAL LOAD ================= */
+
+    updateStatusBadges();
+
+    filterAssignments();
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>
